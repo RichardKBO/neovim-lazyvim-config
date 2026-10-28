@@ -21,6 +21,7 @@ function M.linhas_ajuda()
     "[GO]",
     "  Espaco + g m   Abrir GoMenu",
     "  :GoMenu        Gerenciar projetos Go",
+    "  Espaco + c a   Acoes de codigo (Fill Struct, correcoes)",
     "  F5             Adicionar/remover breakpoint",
     "  F6             Executar pacote atual",
     "  F8             Depurar pacote / continuar",
