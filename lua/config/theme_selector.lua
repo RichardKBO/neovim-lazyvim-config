@@ -35,76 +35,21 @@ local temas = {
   { nome = "Omni", tema = "omni" },
   { nome = "Spaceduck", tema = "spaceduck" },
 
-  -- Miasma
-  { nome = "Miasma", tema = "miasma" },
-
   -- Melange
   { nome = "Melange Dark", tema = "melange" },
-
-  -- Kanagawa
-  { nome = "Kanagawa Wave", tema = "kanagawa-wave" },
-  { nome = "Kanagawa Dragon", tema = "kanagawa-dragon" },
 
   -- Oxocarbon
   { nome = "Oxocarbon Dark", tema = "oxocarbon" },
 
-  -- Gruvbox Material: paleta Material
-  {
-    nome = "Gruvbox Material Hard",
-    tema = "gruvbox-material",
-    contraste = "hard",
-    paleta = "material",
-  },
-  {
-    nome = "Gruvbox Material Medium",
-    tema = "gruvbox-material",
-    contraste = "medium",
-    paleta = "material",
-  },
-  {
-    nome = "Gruvbox Material Soft",
-    tema = "gruvbox-material",
-    contraste = "soft",
-    paleta = "material",
-  },
-
-  -- Gruvbox Material: paleta Mix
-  {
-    nome = "Gruvbox Mix Hard",
-    tema = "gruvbox-material",
-    contraste = "hard",
-    paleta = "mix",
-  },
-  {
-    nome = "Gruvbox Mix Medium",
-    tema = "gruvbox-material",
-    contraste = "medium",
-    paleta = "mix",
-  },
-  {
-    nome = "Gruvbox Mix Soft",
-    tema = "gruvbox-material",
-    contraste = "soft",
-    paleta = "mix",
-  },
+  -- Takuya: Solarized Osaka
+  { nome = "Takuya — Clássico", tema = "solarized-osaka" },
+  { nome = "Takuya — Escuro", tema = "solarized-osaka-vivid" },
 
   -- Gruvbox Material: paleta Original
   {
     nome = "Gruvbox Original Hard",
     tema = "gruvbox-material",
     contraste = "hard",
-    paleta = "original",
-  },
-  {
-    nome = "Gruvbox Original Medium",
-    tema = "gruvbox-material",
-    contraste = "medium",
-    paleta = "original",
-  },
-  {
-    nome = "Gruvbox Original Soft",
-    tema = "gruvbox-material",
-    contraste = "soft",
     paleta = "original",
   },
 }
@@ -202,6 +147,15 @@ end
 local function capturar_estado()
   local tema_atual = vim.g.colors_name or "retrobox"
   local variante_kanagawa = nil
+  local variante_osaka = nil
+
+  if tema_atual == "solarized-osaka" then
+    local ok, config = pcall(require, "solarized-osaka.config")
+
+    if ok and config.options then
+      variante_osaka = config.options.style
+    end
+  end
 
   if tema_atual == "kanagawa" or tema_atual == "kanagawa-wave" or tema_atual == "kanagawa-dragon" then
     local ok, kanagawa = pcall(require, "kanagawa")
@@ -218,6 +172,7 @@ local function capturar_estado()
     contraste = vim.g.gruvbox_material_background,
     paleta = vim.g.gruvbox_material_foreground,
     variante_kanagawa = variante_kanagawa,
+    variante_osaka = variante_osaka,
   }
 end
 
@@ -242,6 +197,8 @@ local function restaurar_estado(estado)
       vim.g.gruvbox_material_foreground = estado.paleta or "material"
 
       vim.cmd.colorscheme("gruvbox-material")
+    elseif estado.tema == "solarized-osaka" and estado.variante_osaka == "vivid" then
+      vim.cmd.colorscheme("solarized-osaka-vivid")
     elseif estado.variante_kanagawa then
       vim.cmd.colorscheme("kanagawa-" .. estado.variante_kanagawa)
     else

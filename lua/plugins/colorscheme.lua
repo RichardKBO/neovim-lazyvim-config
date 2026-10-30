@@ -93,26 +93,11 @@ return {
   -- NOVOS TEMAS ESCUROS
   -- ========================================
 
-  -- Miasma
-  {
-    "xero/miasma.nvim",
-    lazy = false,
-    priority = 1000,
-  },
-
   -- Melange
   {
     "savq/melange-nvim",
     lazy = false,
     priority = 1000,
-  },
-
-  -- Kanagawa: Wave e Dragon
-  {
-    "rebelot/kanagawa.nvim",
-    lazy = false,
-    priority = 1000,
-    opts = {},
   },
 
   -- Oxocarbon: Dark
@@ -123,6 +108,21 @@ return {
     build = false,
   },
 
+  -- Takuya: Solarized Osaka
+  -- Variantes Classico e Vivid no seletor.
+  {
+    "craftzdog/solarized-osaka.nvim",
+    lazy = false,
+    priority = 1000,
+    opts = {
+      transparent = true,
+      styles = {
+        sidebars = "transparent",
+        floats = "transparent",
+      },
+    },
+  },
+
   -- Gruvbox Material
   {
     "sainnhe/gruvbox-material",
@@ -130,10 +130,10 @@ return {
     priority = 1000,
     init = function()
       -- Contraste padrao
-      vim.g.gruvbox_material_background = "medium"
+      vim.g.gruvbox_material_background = "hard"
 
       -- Paleta padrao
-      vim.g.gruvbox_material_foreground = "material"
+      vim.g.gruvbox_material_foreground = "original"
 
       -- Estilo oficial da statusline
       vim.g.gruvbox_material_statusline_style = "mix"
