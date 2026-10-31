@@ -1,22 +1,43 @@
--- Transparencia integrada aos temas do Neovim.
--- Preserva as cores de sintaxe e os destaques existentes.
+-- ========================================
+-- TRANSPARENCIA GLOBAL DO NEOVIM
+-- ========================================
+-- Preserva as cores de sintaxe.
+-- Aplica transparencia ao editor e terminais.
+-- Funciona independentemente da linguagem.
 
 local grupo = vim.api.nvim_create_augroup("TransparenciaTemas", {
   clear = true,
 })
 
 local function aplicar_transparencia()
-  vim.cmd("highlight Normal guibg=NONE ctermbg=NONE")
+  local grupos = {
+    "Normal",
+    "NormalNC",
+    "EndOfBuffer",
+    "SignColumn",
+    "LineNr",
+    "FoldColumn",
+    "StatusLine",
+    "StatusLineNC",
+    "VertSplit",
+    "NormalFloat",
+    "FloatBorder",
+    "LspInlayHint",
+  }
+
+  for _, nome in ipairs(grupos) do
+    vim.cmd("highlight " .. nome .. " guibg=NONE ctermbg=NONE")
+  end
 end
 
--- Reaplicar a transparencia sempre que um tema for carregado.
+-- Reaplicar sempre que o tema mudar.
 vim.api.nvim_create_autocmd("ColorScheme", {
   group = grupo,
   callback = function()
     vim.schedule(aplicar_transparencia)
   end,
-  desc = "Manter fundo transparente ao trocar de tema",
+  desc = "Manter transparencia global ao trocar de tema",
 })
 
--- Aplicar tambem ao iniciar o Neovim.
+-- Aplicar ao iniciar o Neovim.
 vim.schedule(aplicar_transparencia)
