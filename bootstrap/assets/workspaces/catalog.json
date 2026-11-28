@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "roots": {
+    "projects": {
+      "default": "${HOME}/Projetos",
+      "environment": "NVIM_PROJECTS_ROOT"
+    },
+    "rider": {
+      "default": "${HOME}/RiderProjects",
+      "environment": "NVIM_RIDER_ROOT"
+    },
+    "clion": {
+      "default": "${HOME}/CLionProjects",
+      "environment": "NVIM_CLION_ROOT"
+    },
+    "laboratories": {
+      "default": "${HOME}/Laboratorios",
+      "environment": "NVIM_LABS_ROOT"
+    },
+    "sql": {
+      "default": "${HOME}/Projetos/SQL",
+      "environment": "NVIM_SQL_ROOT"
+    }
+  },
+  "shortcuts": {
+    "cpp-nvim": {
+      "root": "projects",
+      "relative": "C++"
+    },
+    "python-nvim": {
+      "root": "projects",
+      "relative": "Python"
+    },
+    "java-nvim": {
+      "root": "projects",
+      "relative": "Java"
+    },
+    "ruby-nvim": {
+      "root": "projects",
+      "relative": "Ruby"
+    },
+    "rust-nvim": {
+      "root": "projects",
+      "relative": "Rust"
+    },
+    "go-nvim": {
+      "root": "projects",
+      "relative": "Go"
+    },
+    "kotlin-nvim": {
+      "root": "projects",
+      "relative": "Kotlin"
+    },
+    "cs-nvim": {
+      "root": "rider",
+      "relative": ""
+    },
+    "php-nvim": {
+      "root": "projects",
+      "relative": "PhP"
+    },
+    "swift-nvim": {
+      "root": "projects",
+      "relative": "Swift"
+    },
+    "ts-nvim": {
+      "root": "projects",
+      "relative": "TypeScript"
+    },
+    "html-nvim": {
+      "root": "projects",
+      "relative": "HTML"
+    },
+    "css-nvim": {
+      "root": "projects",
+      "relative": "CSS"
+    },
+    "sql-nvim": {
+      "root": "sql",
+      "relative": ""
+    },
+    "nvim-sqlite": {
+      "root": "sql",
+      "relative": "SQLite"
+    },
+    "nvim-mysql": {
+      "root": "sql",
+      "relative": "MySQL"
+    }
+  },
+  "create_initial_projects": false,
+  "project_data_migration": "separate project-migration module; restore all real projects",
+  "unimplemented_database_actions": [
+    "sqlr",
+    "mysql-on",
+    "mysql-off",
+    "mysql-status",
+    "mysql-shell",
+    "mysql-run",
+    "sqlite-run"
+  ],
+  "opening_behavior": {
+    "cwd": "caller shell, matching reviewed source functions",
+    "command": "nvim .",
+    "arguments": "ignored as in source",
+    "missing_directory": "fail; never create projects"
+  },
+  "sql_mapping": {
+    "logical_root": "Projetos/SQL",
+    "destination_root": "NVIM_SQL_ROOT",
+    "destination_default": "${HOME}/Projetos/SQL",
+    "source_mount_required": false,
+    "policy": "explicit configurable remapping; no copying in bootstrap"
+  }
+}

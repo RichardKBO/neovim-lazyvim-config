@@ -1,0 +1,1433 @@
+{
+  "schema_version": 1,
+  "baseline_sha": "0e33ed172bc1698f03d75da95b00e995708633c3",
+  "lockfile": "lazy-lock.json",
+  "plugins": [
+    {
+      "name": "LazyVim",
+      "lock_key": "LazyVim",
+      "origin": "https://github.com/LazyVim/LazyVim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "SchemaStore.nvim",
+      "lock_key": "SchemaStore.nvim",
+      "origin": "https://github.com/b0o/SchemaStore.nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "blink.cmp",
+      "lock_key": "blink.cmp",
+      "origin": "https://github.com/saghen/blink.cmp.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "bufferline.nvim",
+      "lock_key": "bufferline.nvim",
+      "origin": "https://github.com/akinsho/bufferline.nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "catppuccin",
+      "lock_key": "catppuccin",
+      "origin": "https://github.com/catppuccin/nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": false,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "clangd_extensions.nvim",
+      "lock_key": "clangd_extensions.nvim",
+      "origin": "https://github.com/p00f/clangd_extensions.nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "cmake-tools.nvim",
+      "lock_key": "cmake-tools.nvim",
+      "origin": "https://github.com/Civitasv/cmake-tools.nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": false,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "conform.nvim",
+      "lock_key": "conform.nvim",
+      "origin": "https://github.com/stevearc/conform.nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "dracula.nvim",
+      "lock_key": "dracula.nvim",
+      "origin": "https://github.com/Mofiqul/dracula.nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "flash.nvim",
+      "lock_key": "flash.nvim",
+      "origin": "https://github.com/folke/flash.nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "friendly-snippets",
+      "lock_key": "friendly-snippets",
+      "origin": "https://github.com/rafamadriz/friendly-snippets.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "gitsigns.nvim",
+      "lock_key": "gitsigns.nvim",
+      "origin": "https://github.com/lewis6991/gitsigns.nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "grug-far.nvim",
+      "lock_key": "grug-far.nvim",
+      "origin": "https://github.com/MagicDuck/grug-far.nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "gruvbox-material",
+      "lock_key": "gruvbox-material",
+      "origin": "https://github.com/sainnhe/gruvbox-material.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "inc-rename.nvim",
+      "lock_key": "inc-rename.nvim",
+      "origin": "https://github.com/smjonas/inc-rename.nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "kanagawa.nvim",
+      "lock_key": "kanagawa.nvim",
+      "origin": "https://github.com/rebelot/kanagawa.nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "kotlin.nvim",
+      "lock_key": "kotlin.nvim",
+      "origin": "https://github.com/AlexandrosAlexiou/kotlin.nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "lazy.nvim",
+      "lock_key": "lazy.nvim",
+      "origin": "https://github.com/folke/lazy.nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "lazydev.nvim",
+      "lock_key": "lazydev.nvim",
+      "origin": "https://github.com/folke/lazydev.nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "lsp-progress.nvim",
+      "lock_key": "lsp-progress.nvim",
+      "origin": "https://github.com/linrongbin16/lsp-progress.nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "lualine.nvim",
+      "lock_key": "lualine.nvim",
+      "origin": "https://github.com/nvim-lualine/lualine.nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "mason-lspconfig.nvim",
+      "lock_key": "mason-lspconfig.nvim",
+      "origin": "https://github.com/mason-org/mason-lspconfig.nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "mason-nvim-dap.nvim",
+      "lock_key": "mason-nvim-dap.nvim",
+      "origin": "https://github.com/jay-babu/mason-nvim-dap.nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": false,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "mason.nvim",
+      "lock_key": "mason.nvim",
+      "origin": "https://github.com/mason-org/mason.nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "material.nvim",
+      "lock_key": "material.nvim",
+      "origin": "https://github.com/marko-cerovac/material.nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "melange-nvim",
+      "lock_key": "melange-nvim",
+      "origin": "https://github.com/savq/melange-nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "miasma.nvim",
+      "lock_key": "miasma.nvim",
+      "origin": "https://github.com/xero/miasma.nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "mini.ai",
+      "lock_key": "mini.ai",
+      "origin": "https://github.com/nvim-mini/mini.ai.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "mini.icons",
+      "lock_key": "mini.icons",
+      "origin": "https://github.com/nvim-mini/mini.icons.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "mini.pairs",
+      "lock_key": "mini.pairs",
+      "origin": "https://github.com/nvim-mini/mini.pairs.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "monokai-pro.nvim",
+      "lock_key": "monokai-pro.nvim",
+      "origin": "https://github.com/loctvl842/monokai-pro.nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "neovim",
+      "lock_key": "neovim",
+      "origin": "https://github.com/getomni/neovim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "night-owl.nvim",
+      "lock_key": "night-owl.nvim",
+      "origin": "https://github.com/oxfist/night-owl.nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "noice.nvim",
+      "lock_key": "noice.nvim",
+      "origin": "https://github.com/folke/noice.nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "nui.nvim",
+      "lock_key": "nui.nvim",
+      "origin": "https://github.com/MunifTanjim/nui.nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "nvim-dap",
+      "lock_key": "nvim-dap",
+      "origin": "https://github.com/mfussenegger/nvim-dap.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "nvim-dap-go",
+      "lock_key": "nvim-dap-go",
+      "origin": "https://github.com/leoluz/nvim-dap-go.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "nvim-dap-python",
+      "lock_key": "nvim-dap-python",
+      "origin": "https://github.com/mfussenegger/nvim-dap-python.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "nvim-dap-ui",
+      "lock_key": "nvim-dap-ui",
+      "origin": "https://github.com/rcarriga/nvim-dap-ui.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "nvim-dap-virtual-text",
+      "lock_key": "nvim-dap-virtual-text",
+      "origin": "https://github.com/theHamsta/nvim-dap-virtual-text.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "nvim-jdtls",
+      "lock_key": "nvim-jdtls",
+      "origin": "https://github.com/mfussenegger/nvim-jdtls.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "nvim-lint",
+      "lock_key": "nvim-lint",
+      "origin": "https://github.com/mfussenegger/nvim-lint.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "nvim-lspconfig",
+      "lock_key": "nvim-lspconfig",
+      "origin": "https://github.com/neovim/nvim-lspconfig.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "nvim-nio",
+      "lock_key": "nvim-nio",
+      "origin": "https://github.com/nvim-neotest/nvim-nio.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "nvim-treesitter",
+      "lock_key": "nvim-treesitter",
+      "origin": "https://github.com/nvim-treesitter/nvim-treesitter.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "nvim-treesitter-textobjects",
+      "lock_key": "nvim-treesitter-textobjects",
+      "origin": "https://github.com/nvim-treesitter/nvim-treesitter-textobjects.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "nvim-ts-autotag",
+      "lock_key": "nvim-ts-autotag",
+      "origin": "https://github.com/windwp/nvim-ts-autotag.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "oxocarbon.nvim",
+      "lock_key": "oxocarbon.nvim",
+      "origin": "https://github.com/nyoom-engineering/oxocarbon.nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "persistence.nvim",
+      "lock_key": "persistence.nvim",
+      "origin": "https://github.com/folke/persistence.nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "plenary.nvim",
+      "lock_key": "plenary.nvim",
+      "origin": "https://github.com/nvim-lua/plenary.nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "roslyn.nvim",
+      "lock_key": "roslyn.nvim",
+      "origin": "https://github.com/RichardKBO/roslyn.nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "snacks.nvim",
+      "lock_key": "snacks.nvim",
+      "origin": "https://github.com/folke/snacks.nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "spaceduck",
+      "lock_key": "spaceduck",
+      "origin": "https://github.com/pineapplegiant/spaceduck.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "todo-comments.nvim",
+      "lock_key": "todo-comments.nvim",
+      "origin": "https://github.com/folke/todo-comments.nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "tokyonight.nvim",
+      "lock_key": "tokyonight.nvim",
+      "origin": "https://github.com/folke/tokyonight.nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "trouble.nvim",
+      "lock_key": "trouble.nvim",
+      "origin": "https://github.com/folke/trouble.nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "ts-comments.nvim",
+      "lock_key": "ts-comments.nvim",
+      "origin": "https://github.com/folke/ts-comments.nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "venv-selector.nvim",
+      "lock_key": "venv-selector.nvim",
+      "origin": "https://github.com/linux-cultist/venv-selector.nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "vim-horizon",
+      "lock_key": "vim-horizon",
+      "origin": "https://github.com/ntk148v/vim-horizon.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "vim-prism",
+      "lock_key": "vim-prism",
+      "origin": "https://github.com/vimpostor/vim-prism.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "vim-synthwave84",
+      "lock_key": "vim-synthwave84",
+      "origin": "https://github.com/artanikin/vim-synthwave84.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    },
+    {
+      "name": "which-key.nvim",
+      "lock_key": "which-key.nvim",
+      "origin": "https://github.com/folke/which-key.nvim.git",
+      "architectures": [
+        "any"
+      ],
+      "owner": "lazy",
+      "depends_on": [
+        "git",
+        "neovim"
+      ],
+      "enabled": true,
+      "install": {
+        "method": "lazy-locked"
+      },
+      "verification": {
+        "strategy": "Exact origin and lockfile commit; no update"
+      },
+      "recovery": {
+        "strategy": "Restore prior recorded checkout/selection; preserve local plugin edits"
+      }
+    }
+  ]
+}

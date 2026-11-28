@@ -1,0 +1,3 @@
+-- Legacy Kitty statusline policy retired by approved T02.
+-- The sole policy is config.transparency, activated by after/plugin/transparencia.lua.
+-- Kept inert for reversible, hash-reviewed migration; no highlights or autocmds.
