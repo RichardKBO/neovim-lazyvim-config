@@ -1,5 +1,12 @@
 # Validacao: MIG-02 e primeiro nucleo MIG-03
 
+> **Advertência CP28-P:** o comando `unittest discover` abaixo é um registro
+> histórico do núcleo MIG-03, não uma autorização atual. A descoberta
+> indiscriminada não está autorizada: suites posteriores podem iniciar Neovim
+> real. Selecionar métodos explicitamente, após inspeção, com
+> `/usr/bin/python3 -I -B` e HOME/XDG/TMPDIR descartáveis. Ver a seleção e os
+> limites atuais em [cp28r-publication.md](cp28r-publication.md).
+
 Executar exclusivamente em ambiente isolado, com Python de sistema:
 
 ```sh

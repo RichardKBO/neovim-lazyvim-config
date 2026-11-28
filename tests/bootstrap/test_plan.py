@@ -29,6 +29,42 @@ def tree_fingerprint(root):
     return result
 
 
+def bootstrap_inventory(repo):
+    directory = repo / 'bootstrap'
+    if directory.is_symlink() or not directory.is_dir():
+        raise AssertionError('Bootstrap directory missing or linked')
+    result = {}
+    for path in directory.rglob('*'):
+        if path.is_symlink():
+            raise AssertionError('Linked bootstrap fixture')
+        if path.is_dir():
+            continue
+        if not path.is_file():
+            raise AssertionError('Nonregular bootstrap fixture')
+        result[str(path.relative_to(directory))] = (
+            hashlib.sha256(path.read_bytes()).hexdigest(), bool(path.stat().st_mode & 0o111))
+    if not result:
+        raise AssertionError('Empty bootstrap fixture')
+    return result
+
+
+def prepare_clone_bootstrap(source, clone, tracked):
+    source_files = bootstrap_inventory(source)
+    if tracked:
+        if source_files != tracked:
+            raise AssertionError('Source bootstrap differs from committed payload')
+        expected, kind = tracked, 'versioned'
+    else:
+        destination = clone / 'bootstrap'
+        if destination.exists() or destination.is_symlink():
+            raise AssertionError('Unversioned overlay requires absent clone bootstrap')
+        expected, kind = source_files, 'unversioned-overlay'
+        shutil.copytree(source / 'bootstrap', destination)
+    if bootstrap_inventory(clone) != expected:
+        raise AssertionError('Clone bootstrap files or executable modes differ')
+    return kind
+
+
 class PlanTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -161,22 +197,90 @@ class PlanTests(unittest.TestCase):
         self.assertNotIn('SYNTHETIC_SECRET', result.stderr + result.stdout)
         self.assertNotIn('Traceback', result.stderr)
 
-    def test_local_clone_with_uncommitted_payload_overlay(self):
-        # No commits and no network. The overlay models the proposed, still-uncommitted PR tree.
+    def test_local_clone_preserves_versioned_or_unversioned_bootstrap(self):
+        # Versioned clones are checked as cloned; only historical unversioned trees use an overlay.
         temp = tempfile.TemporaryDirectory(prefix='mig clone fixture ')
         self.addCleanup(temp.cleanup)
         root = Path(temp.name)
         clone = root / 'clone with spaces'
         env = {'HOME': str(root), 'PATH': '/usr/bin:/bin', 'GIT_CONFIG_NOSYSTEM': '1',
                'GIT_CONFIG_GLOBAL': '/dev/null', 'GIT_OPTIONAL_LOCKS': '0', 'LC_ALL': 'C.UTF-8'}
-        result = subprocess.run(['/usr/bin/git', '-c', 'core.hooksPath=/dev/null', 'clone',
-            '--no-hardlinks', '--branch', 'feat/migration-bootstrap', str(ROOT), str(clone)],
+        git = ['/usr/bin/git', '-c', 'core.hooksPath=/dev/null']
+        result = subprocess.run([*git, 'clone', '--no-local', '--no-hardlinks', '--single-branch',
+            '--no-tags', '--branch', 'feat/migration-bootstrap', str(ROOT), str(clone)],
             capture_output=True, text=True, env=env, timeout=20)
         self.assertEqual(result.returncode, 0, 'Local clone failed')
-        shutil.copytree(ROOT / 'bootstrap', clone / 'bootstrap')
-        result = self.cli('plan', '--profile', 'asus-mint-xfce', '--languages', 'csharp', '--dry-run', root=clone)
-        self.assertEqual(result.returncode, 3, result.stderr)
-        self.assertFalse(json.loads(result.stdout)['executable'])
+        def read_git(repo, *args):
+            return subprocess.check_output([*git, '-C', str(repo), *args], env=env, timeout=20)
+        self.assertEqual(read_git(ROOT, 'rev-parse', 'HEAD'), read_git(clone, 'rev-parse', 'HEAD'))
+        tracked = {}
+        for entry in read_git(ROOT, 'ls-tree', '-r', '-z', 'HEAD', '--', 'bootstrap').split(b'\0'):
+            if not entry:
+                continue
+            metadata, path = entry.split(b'\t', 1)
+            mode, kind, oid = metadata.split()
+            self.assertEqual(kind, b'blob')
+            self.assertIn(mode, (b'100644', b'100755'))
+            name = str(Path(path.decode()).relative_to('bootstrap'))
+            tracked[name] = (hashlib.sha256(read_git(ROOT, 'cat-file', 'blob', oid.decode())).hexdigest(),
+                             mode == b'100755')
+        kind = prepare_clone_bootstrap(ROOT, clone, tracked)
+        self.assertEqual(kind, 'versioned' if tracked else 'unversioned-overlay')
+        self.assertFalse((clone / '.local').exists())
+        result = self.cli('validate', root=clone)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(json.loads(result.stdout)['valid'])
+        self.assertEqual(json.loads(result.stdout)['effects'], [])
+        args = ('plan', '--profile', 'asus-mint-xfce', '--languages', 'csharp', '--dry-run')
+        first, second = self.cli(*args, root=clone), self.cli(*args, root=clone)
+        self.assertEqual(first.returncode, 3, first.stderr)
+        self.assertEqual(second.returncode, 3, second.stderr)
+        self.assertEqual(first.stdout, second.stdout)
+        self.assertFalse(json.loads(first.stdout)['executable'])
+        self.assertEqual(json.loads(first.stdout)['effects'], [])
+
+    def clone_fixture(self, container):
+        source, clone = container / 'source', container / 'clone'
+        (source / 'bootstrap').mkdir(parents=True)
+        (source / 'bootstrap/fixture.txt').write_bytes(b'synthetic clone fixture\n')
+        clone.mkdir()
+        return source, clone
+
+    def test_versioned_clone_is_checked_without_copy(self):
+        with tempfile.TemporaryDirectory(prefix='mig versioned fixture ') as name:
+            source, clone = self.clone_fixture(Path(name))
+            shutil.copytree(source / 'bootstrap', clone / 'bootstrap')
+            before = tree_fingerprint(clone)
+            with mock.patch('shutil.copytree', side_effect=AssertionError('Unexpected overlay')):
+                self.assertEqual(prepare_clone_bootstrap(source, clone, bootstrap_inventory(source)), 'versioned')
+            self.assertEqual(before, tree_fingerprint(clone))
+
+    def test_clone_rejects_missing_changed_extra_linked_or_dirty_payload(self):
+        for case in ['missing', 'changed', 'extra', 'linked', 'mode', 'dirty-source']:
+            with self.subTest(case=case), tempfile.TemporaryDirectory(prefix='mig invalid clone ') as name:
+                source, clone = self.clone_fixture(Path(name))
+                tracked = bootstrap_inventory(source)
+                shutil.copytree(source / 'bootstrap', clone / 'bootstrap')
+                path = clone / 'bootstrap/fixture.txt'
+                if case == 'missing':path.unlink()
+                elif case == 'changed':path.write_bytes(b'different')
+                elif case == 'extra':(clone / 'bootstrap/extra.txt').write_bytes(b'extra')
+                elif case == 'linked':
+                    path.unlink(); path.symlink_to(source / 'bootstrap/fixture.txt')
+                elif case == 'mode':path.chmod(0o755)
+                else:(source / 'bootstrap/fixture.txt').write_bytes(b'uncommitted change')
+                before = tree_fingerprint(clone)
+                with self.assertRaises(AssertionError):prepare_clone_bootstrap(source, clone, tracked)
+                self.assertEqual(before, tree_fingerprint(clone))
+
+    def test_unversioned_overlay_requires_absent_clone_bootstrap(self):
+        with tempfile.TemporaryDirectory(prefix='mig unversioned fixture ') as name:
+            source, clone = self.clone_fixture(Path(name))
+            self.assertEqual(prepare_clone_bootstrap(source, clone, {}), 'unversioned-overlay')
+            self.assertEqual(bootstrap_inventory(source), bootstrap_inventory(clone))
+            before = tree_fingerprint(clone)
+            with self.assertRaises(AssertionError):prepare_clone_bootstrap(source, clone, {})
+            self.assertEqual(before, tree_fingerprint(clone))
 
 
 if __name__ == '__main__':
