@@ -1,0 +1,392 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "id": "theme-selection",
+      "source": "${REPO}/tema-atual.json",
+      "destination": "${REPO}/tema-atual.json",
+      "policy": "preserve",
+      "optional": true
+    },
+    {
+      "id": "kitty-config",
+      "source": "${REPO}/bootstrap/assets/kitty/kitty.conf",
+      "destination": "${XDG_CONFIG_HOME}/kitty/kitty.conf",
+      "policy": "preserve",
+      "optional": false
+    },
+    {
+      "id": "kitty-font-include",
+      "source": "${REPO}/bootstrap/assets/kitty/plemoljp.conf",
+      "destination": "${XDG_CONFIG_HOME}/kitty/profiles/fonts/plemoljp.conf",
+      "policy": "preserve",
+      "optional": false
+    },
+    {
+      "id": "allman",
+      "source": "${REPO}/bootstrap/assets/formatting/clang-format",
+      "destination": "${HOME}/.clang-format",
+      "policy": "preserve",
+      "optional": false
+    },
+    {
+      "id": "fontconfig",
+      "source": "${XDG_CONFIG_HOME}/fontconfig/fonts.conf",
+      "destination": "${XDG_CONFIG_HOME}/fontconfig/fonts.conf",
+      "policy": "preserve",
+      "optional": true
+    },
+    {
+      "id": "lazygit",
+      "source": "${XDG_CONFIG_HOME}/lazygit/config.yml",
+      "destination": "${XDG_CONFIG_HOME}/lazygit/config.yml",
+      "policy": "preserve",
+      "optional": true
+    },
+    {
+      "id": "kitty-launcher",
+      "source": "${XDG_DATA_HOME}/applications/kitty.desktop",
+      "destination": "${XDG_DATA_HOME}/applications/kitty.desktop",
+      "policy": "template-after-review",
+      "optional": false
+    },
+    {
+      "id": "plemoljp-regular",
+      "source": "${XDG_DATA_HOME}/fonts/PlemolJP-ConsoleNF/PlemolJPConsoleNF-Regular.ttf",
+      "destination": "${XDG_DATA_HOME}/fonts/PlemolJP-ConsoleNF/PlemolJPConsoleNF-Regular.ttf",
+      "policy": "preserve",
+      "optional": false
+    },
+    {
+      "id": "plemoljp-bold",
+      "source": "${XDG_DATA_HOME}/fonts/PlemolJP-ConsoleNF/PlemolJPConsoleNF-Bold.ttf",
+      "destination": "${XDG_DATA_HOME}/fonts/PlemolJP-ConsoleNF/PlemolJPConsoleNF-Bold.ttf",
+      "policy": "preserve",
+      "optional": false
+    },
+    {
+      "id": "plemoljp-italic",
+      "source": "${XDG_DATA_HOME}/fonts/PlemolJP-ConsoleNF/PlemolJPConsoleNF-Italic.ttf",
+      "destination": "${XDG_DATA_HOME}/fonts/PlemolJP-ConsoleNF/PlemolJPConsoleNF-Italic.ttf",
+      "policy": "preserve",
+      "optional": false
+    },
+    {
+      "id": "plemoljp-bolditalic",
+      "source": "${XDG_DATA_HOME}/fonts/PlemolJP-ConsoleNF/PlemolJPConsoleNF-BoldItalic.ttf",
+      "destination": "${XDG_DATA_HOME}/fonts/PlemolJP-ConsoleNF/PlemolJPConsoleNF-BoldItalic.ttf",
+      "policy": "preserve",
+      "optional": false
+    },
+    {
+      "id": "bash-blocks",
+      "source": "${HOME}/.bashrc",
+      "destination": "${HOME}/.bashrc",
+      "policy": "reviewed-blocks-only",
+      "optional": false
+    },
+    {
+      "id": "profile-blocks",
+      "source": "${HOME}/.profile",
+      "destination": "${HOME}/.profile",
+      "policy": "reviewed-blocks-only",
+      "optional": false
+    },
+    {
+      "id": "mise-tools",
+      "source": "${XDG_CONFIG_HOME}/mise/config.toml",
+      "destination": "${XDG_CONFIG_HOME}/mise/config.toml",
+      "policy": "reviewed-blocks-only",
+      "optional": false
+    },
+    {
+      "id": "fontconfig-alias",
+      "source": "${REPO}/bootstrap/assets/fontconfig/60-nvim-plemoljp.conf",
+      "destination": "${XDG_CONFIG_HOME}/fontconfig/conf.d/60-nvim-plemoljp.conf",
+      "policy": "preserve",
+      "optional": false
+    },
+    {
+      "id": "java-format",
+      "source": "${REPO}/formatters/java-allman.xml",
+      "destination": "${REPO}/formatters/java-allman.xml",
+      "policy": "preserve",
+      "optional": false
+    },
+    {
+      "id": "shell-paths",
+      "source": "${REPO}/bootstrap/assets/shell/path.sh",
+      "destination": "${XDG_CONFIG_HOME}/nvim-bootstrap/shell/path.sh",
+      "policy": "preserve",
+      "optional": false
+    },
+    {
+      "id": "workspace-shell",
+      "source": "${REPO}/bootstrap/assets/shell/workspaces.bash",
+      "destination": "${XDG_CONFIG_HOME}/nvim-bootstrap/shell/workspaces.bash",
+      "policy": "preserve",
+      "optional": false
+    },
+    {
+      "id": "workspaces",
+      "source": "${REPO}/bootstrap/assets/workspaces/catalog.json",
+      "destination": "${XDG_CONFIG_HOME}/nvim-bootstrap/workspaces.json",
+      "policy": "preserve",
+      "optional": false
+    },
+    {
+      "id": "theme-policy",
+      "source": "${REPO}/bootstrap/assets/preferences/theme-policy.json",
+      "destination": "${XDG_CONFIG_HOME}/nvim-bootstrap/theme-policy.json",
+      "policy": "preserve",
+      "optional": false
+    },
+    {
+      "id": "machine-profile",
+      "source": "${REPO}/bootstrap/profiles",
+      "destination": "${XDG_CONFIG_HOME}/nvim-bootstrap/machine-profile.json",
+      "policy": "preserve",
+      "optional": false
+    },
+    {
+      "id": "machine-profile-lua",
+      "source": "${REPO}/bootstrap/assets/neovim/machine-profile.lua",
+      "destination": "${REPO}/lua/config/machine_profile.lua",
+      "policy": "preserve",
+      "optional": false
+    },
+    {
+      "id": "transparency-gate",
+      "source": "${REPO}/bootstrap/assets/neovim/transparencia.lua",
+      "destination": "${REPO}/after/plugin/transparencia.lua",
+      "policy": "template-after-review",
+      "optional": false
+    },
+    {
+      "id": "transparency-policy",
+      "source": "${REPO}/bootstrap/assets/neovim/transparency.lua",
+      "destination": "${REPO}/lua/config/transparency.lua",
+      "policy": "preserve",
+      "optional": false
+    },
+    {
+      "id": "kitty-statusline-retired",
+      "source": "${REPO}/bootstrap/assets/neovim/kitty-statusline-retired.lua",
+      "destination": "${REPO}/after/plugin/kitty-statusline.lua",
+      "policy": "template-after-review",
+      "optional": false
+    }
+  ],
+  "exclude": [
+    "credentials",
+    "SSH/private keys",
+    "Codex/GitHub authentication",
+    "raw shell files",
+    "caches",
+    "sessions",
+    "databases",
+    "generated dependencies"
+  ],
+  "publication_policy": "Only reviewed non-secret templates; no automatic raw preference publication",
+  "operations": [
+    {
+      "id": "kitty-font",
+      "kind": "file.ensure",
+      "config_id": "kitty-font-include",
+      "asset_id": "kitty-font",
+      "sha256": "18d38e2a4ac04e7fdf8534c5c38d0f3dfb918ba5788f671ca64f78feb54db729",
+      "mode": 420,
+      "depends_on": []
+    },
+    {
+      "id": "kitty-config",
+      "kind": "file.ensure",
+      "config_id": "kitty-config",
+      "asset_id": "kitty-config",
+      "sha256": "9d12901933ffdd11b01be6a62c9006fb9d0d1463abcede9e37eab5a504a58182",
+      "mode": 420,
+      "depends_on": [
+        "kitty-font"
+      ]
+    },
+    {
+      "id": "fontconfig-alias",
+      "kind": "file.ensure",
+      "config_id": "fontconfig-alias",
+      "asset_id": "fontconfig-alias",
+      "sha256": "7d4d85e5fbf5834aa3b55338eb84a17273073c428d29a15ace58b032818a3eb0",
+      "mode": 420,
+      "depends_on": []
+    },
+    {
+      "id": "clang-format",
+      "kind": "file.ensure",
+      "config_id": "allman",
+      "asset_id": "clang-format",
+      "sha256": "8df909fbeead69bddd29ab4b8628dba572244c15ff98d125736bfdb73e4bd263",
+      "mode": 420,
+      "depends_on": []
+    },
+    {
+      "id": "java-format",
+      "kind": "file.ensure",
+      "config_id": "java-format",
+      "asset_id": "java-format",
+      "sha256": "c58568df88eebd893662ebcfb70bb4c4ff79c198e80adf72d03d1fcb30f556dd",
+      "mode": 420,
+      "depends_on": []
+    },
+    {
+      "id": "shell-paths",
+      "kind": "file.ensure",
+      "config_id": "shell-paths",
+      "asset_id": "shell-paths",
+      "sha256": "abd9a85c8e05dfae3afd38635503beba5224027c295662040a98086327373b9d",
+      "mode": 420,
+      "depends_on": []
+    },
+    {
+      "id": "workspace-shell",
+      "kind": "file.ensure",
+      "config_id": "workspace-shell",
+      "asset_id": "workspace-shell",
+      "sha256": "cffe43f2effe7a3bc4a7dd1e18149108a9eda1517d24c64756b2446cc752747e",
+      "mode": 420,
+      "depends_on": [
+        "workspaces"
+      ]
+    },
+    {
+      "id": "workspaces",
+      "kind": "file.ensure",
+      "config_id": "workspaces",
+      "asset_id": "workspaces",
+      "sha256": "376dcbaa234d01e50fc32a53b0e408e24870280edf508c84e8f9a6cc1910c9dc",
+      "mode": 420,
+      "depends_on": []
+    },
+    {
+      "id": "theme-policy",
+      "kind": "file.ensure",
+      "config_id": "theme-policy",
+      "asset_id": "theme-policy",
+      "sha256": "3560aea46682ee6685c3a27e60090f4225deab0828bb32fb7f38d0e820d950ac",
+      "mode": 420,
+      "depends_on": []
+    },
+    {
+      "id": "machine-profile-lua",
+      "kind": "file.ensure",
+      "config_id": "machine-profile-lua",
+      "asset_id": "machine-profile-lua",
+      "sha256": "db3e8f7dd9a2e17e7506b98039667692eb9a9ba1f62669c91f0edefb29f320b8",
+      "mode": 420,
+      "depends_on": []
+    },
+    {
+      "id": "transparency-policy",
+      "kind": "file.ensure",
+      "config_id": "transparency-policy",
+      "asset_id": "transparency-policy",
+      "sha256": "7185960d62ae8607fa33376ebd5335286d159af98527cf2440da61f834093410",
+      "mode": 420,
+      "depends_on": []
+    },
+    {
+      "id": "kitty-statusline-retired",
+      "kind": "file.replace",
+      "config_id": "kitty-statusline-retired",
+      "asset_id": "kitty-statusline-retired",
+      "sha256": "65d2aadb36f3d1860b87cefe4830b6d6eb59f7ffc3312fb3dba8fcb94963106f",
+      "mode": 420,
+      "depends_on": [],
+      "reviewed": true,
+      "expected": {
+        "sha256": "50e225a7074776c864b6117c493496b03600cc66a036e87efb0d13009ddf8307",
+        "size": 1080,
+        "mode": 420
+      },
+      "expected_alternatives": [
+        null
+      ]
+    }
+  ],
+  "operations_by_profile": {
+    "asus-mint-xfce": [
+      {
+        "id": "machine-profile",
+        "kind": "file.ensure",
+        "config_id": "machine-profile",
+        "asset_id": "asus-profile",
+        "sha256": "285c34719adcce2e27b597d51dc3a10f21ac331394c396d1ca7947840fb1fcac",
+        "mode": 420,
+        "depends_on": []
+      },
+      {
+        "id": "transparency-gate",
+        "kind": "file.replace",
+        "config_id": "transparency-gate",
+        "asset_id": "transparency-gate",
+        "sha256": "28858aeb8538ba49e720074e585bc6927105e63b700a27449e138037bdb285bb",
+        "mode": 420,
+        "depends_on": [
+          "machine-profile-lua",
+          "machine-profile",
+          "transparency-policy",
+          "kitty-statusline-retired"
+        ],
+        "reviewed": true,
+        "expected": {
+          "sha256": "c23d4842526c8c5ff0e51a183c0a695966e565fd1aa2d03202a9554b42d4f0f6",
+          "size": 623,
+          "mode": 420
+        },
+        "expected_alternatives": [
+          {
+            "sha256": "6f5f6e3741c372cc4d6c2a0d919d83a8aa0796b869b4b547b5035b02fa473b6a",
+            "size": 114,
+            "mode": 420
+          }
+        ]
+      }
+    ],
+    "desktop-legacy": [
+      {
+        "id": "machine-profile",
+        "kind": "file.ensure",
+        "config_id": "machine-profile",
+        "asset_id": "desktop-profile",
+        "sha256": "07327f70f2221109c206a88b2a570fe0a44a30546fe0489650fdc4da28630ff3",
+        "mode": 420,
+        "depends_on": []
+      },
+      {
+        "id": "transparency-gate",
+        "kind": "file.replace",
+        "config_id": "transparency-gate",
+        "asset_id": "transparency-gate",
+        "sha256": "28858aeb8538ba49e720074e585bc6927105e63b700a27449e138037bdb285bb",
+        "mode": 420,
+        "depends_on": [
+          "machine-profile-lua",
+          "machine-profile",
+          "transparency-policy",
+          "kitty-statusline-retired"
+        ],
+        "reviewed": true,
+        "expected": {
+          "sha256": "c23d4842526c8c5ff0e51a183c0a695966e565fd1aa2d03202a9554b42d4f0f6",
+          "size": 623,
+          "mode": 420
+        },
+        "expected_alternatives": [
+          {
+            "sha256": "6f5f6e3741c372cc4d6c2a0d919d83a8aa0796b869b4b547b5035b02fa473b6a",
+            "size": 114,
+            "mode": 420
+          }
+        ]
+      }
+    ]
+  }
+}

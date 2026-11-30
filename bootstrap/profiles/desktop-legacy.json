@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "desktop-legacy",
+  "target_architecture": "linux_x86_64",
+  "languages": [],
+  "existing_policy": "preserve",
+  "visual": {
+    "kitty_background_opacity": 0.7,
+    "nvim_statusline_style": "bubbles_lego",
+    "font_family": "PlemolJP Console Nerd Font",
+    "t02_enabled": true,
+    "background_blur": 0,
+    "transparent_background_colors": [],
+    "theme_on_absent": null
+  },
+  "activation": "Reviewed asset; activated only in disposable laboratory in MIG-04C",
+  "missing_profile_policy": "Preserve legacy desktop behavior; do not infer machine identity",
+  "workspaces": {
+    "roots_configurable": true,
+    "create_initial_projects": false,
+    "data_migration_separate": true
+  }
+}

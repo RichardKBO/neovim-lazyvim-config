@@ -84,3 +84,9 @@ target/
 # stylua.toml
 # README.md
 # LICENSE
+
+# MIGRATION: private evidence/state are never publication assets.
+/.local/migration-evidence/
+/.local/migration-state/
+/.migration-state/
+/bootstrap/private/

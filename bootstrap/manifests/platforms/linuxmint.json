@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "id": "linuxmint",
+  "approved_releases": [],
+  "installed_release": null,
+  "session": null,
+  "compositor": null,
+  "privileged_actions": false,
+  "package_versions": {},
+  "unresolved": [
+    "Notebook has not arrived; inspect only on actual access",
+    "Resolve exact release-specific packages before enabling apply"
+  ]
+}

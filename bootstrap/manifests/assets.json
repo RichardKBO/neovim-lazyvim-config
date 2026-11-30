@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "assets": [
+    {
+      "id": "kitty-config",
+      "path": "bootstrap/assets/kitty/kitty.conf",
+      "sha256": "9d12901933ffdd11b01be6a62c9006fb9d0d1463abcede9e37eab5a504a58182",
+      "kind": "text",
+      "origin": "project-reviewed",
+      "license": "Apache-2.0",
+      "license_file": "LICENSE"
+    },
+    {
+      "id": "kitty-font",
+      "path": "bootstrap/assets/kitty/plemoljp.conf",
+      "sha256": "18d38e2a4ac04e7fdf8534c5c38d0f3dfb918ba5788f671ca64f78feb54db729",
+      "kind": "text",
+      "origin": "project-reviewed",
+      "license": "Apache-2.0",
+      "license_file": "LICENSE"
+    },
+    {
+      "id": "fontconfig-alias",
+      "path": "bootstrap/assets/fontconfig/60-nvim-plemoljp.conf",
+      "sha256": "7d4d85e5fbf5834aa3b55338eb84a17273073c428d29a15ace58b032818a3eb0",
+      "kind": "text",
+      "origin": "project-reviewed",
+      "license": "Apache-2.0",
+      "license_file": "LICENSE"
+    },
+    {
+      "id": "clang-format",
+      "path": "bootstrap/assets/formatting/clang-format",
+      "sha256": "8df909fbeead69bddd29ab4b8628dba572244c15ff98d125736bfdb73e4bd263",
+      "kind": "text",
+      "origin": "project-reviewed",
+      "license": "Apache-2.0",
+      "license_file": "LICENSE"
+    },
+    {
+      "id": "java-format",
+      "path": "formatters/java-allman.xml",
+      "sha256": "c58568df88eebd893662ebcfb70bb4c4ff79c198e80adf72d03d1fcb30f556dd",
+      "kind": "text",
+      "origin": "project-reviewed",
+      "license": "Apache-2.0",
+      "license_file": "LICENSE"
+    },
+    {
+      "id": "shell-paths",
+      "path": "bootstrap/assets/shell/path.sh",
+      "sha256": "abd9a85c8e05dfae3afd38635503beba5224027c295662040a98086327373b9d",
+      "kind": "text",
+      "origin": "project-reviewed",
+      "license": "Apache-2.0",
+      "license_file": "LICENSE"
+    },
+    {
+      "id": "workspace-shell",
+      "path": "bootstrap/assets/shell/workspaces.bash",
+      "sha256": "cffe43f2effe7a3bc4a7dd1e18149108a9eda1517d24c64756b2446cc752747e",
+      "kind": "text",
+      "origin": "project-reviewed",
+      "license": "Apache-2.0",
+      "license_file": "LICENSE"
+    },
+    {
+      "id": "workspaces",
+      "path": "bootstrap/assets/workspaces/catalog.json",
+      "sha256": "376dcbaa234d01e50fc32a53b0e408e24870280edf508c84e8f9a6cc1910c9dc",
+      "kind": "text",
+      "origin": "project-reviewed",
+      "license": "Apache-2.0",
+      "license_file": "LICENSE"
+    },
+    {
+      "id": "theme-policy",
+      "path": "bootstrap/assets/preferences/theme-policy.json",
+      "sha256": "3560aea46682ee6685c3a27e60090f4225deab0828bb32fb7f38d0e820d950ac",
+      "kind": "text",
+      "origin": "project-reviewed",
+      "license": "Apache-2.0",
+      "license_file": "LICENSE"
+    },
+    {
+      "id": "machine-profile-lua",
+      "path": "bootstrap/assets/neovim/machine-profile.lua",
+      "sha256": "db3e8f7dd9a2e17e7506b98039667692eb9a9ba1f62669c91f0edefb29f320b8",
+      "kind": "text",
+      "origin": "project-reviewed",
+      "license": "Apache-2.0",
+      "license_file": "LICENSE"
+    },
+    {
+      "id": "transparency-gate",
+      "path": "bootstrap/assets/neovim/transparencia.lua",
+      "sha256": "28858aeb8538ba49e720074e585bc6927105e63b700a27449e138037bdb285bb",
+      "kind": "text",
+      "origin": "project-reviewed",
+      "license": "Apache-2.0",
+      "license_file": "LICENSE"
+    },
+    {
+      "id": "asus-profile",
+      "path": "bootstrap/profiles/asus-mint-xfce.json",
+      "sha256": "285c34719adcce2e27b597d51dc3a10f21ac331394c396d1ca7947840fb1fcac",
+      "kind": "text",
+      "origin": "project-reviewed",
+      "license": "Apache-2.0",
+      "license_file": "LICENSE"
+    },
+    {
+      "id": "desktop-profile",
+      "path": "bootstrap/profiles/desktop-legacy.json",
+      "sha256": "07327f70f2221109c206a88b2a570fe0a44a30546fe0489650fdc4da28630ff3",
+      "kind": "text",
+      "origin": "project-reviewed",
+      "license": "Apache-2.0",
+      "license_file": "LICENSE"
+    },
+    {
+      "id": "transparency-policy",
+      "path": "bootstrap/assets/neovim/transparency.lua",
+      "sha256": "7185960d62ae8607fa33376ebd5335286d159af98527cf2440da61f834093410",
+      "kind": "text",
+      "origin": "project-reviewed",
+      "license": "Apache-2.0",
+      "license_file": "LICENSE"
+    },
+    {
+      "id": "kitty-statusline-retired",
+      "path": "bootstrap/assets/neovim/kitty-statusline-retired.lua",
+      "sha256": "65d2aadb36f3d1860b87cefe4830b6d6eb59f7ffc3312fb3dba8fcb94963106f",
+      "kind": "text",
+      "origin": "project-reviewed",
+      "license": "Apache-2.0",
+      "license_file": "LICENSE"
+    }
+  ],
+  "external_artifacts": [
+    {
+      "id": "plemoljp-console-nf",
+      "origin": "https://github.com/yuru7/PlemolJP",
+      "license": "SIL-OFL-1.1",
+      "license_source": "https://github.com/yuru7/PlemolJP/blob/main/LICENSE",
+      "license_blob_sha": "4bb308adff8cdc994d9b6d6e9cc1f6b4762be2f8",
+      "reserved_font_name": "PlemolJP",
+      "sha256": null,
+      "included": false,
+      "status": "blocked",
+      "unresolved": [
+        "Verify Console NF subset, four PostScript names and bundled font licenses/notices",
+        "No embedded font binary; sha256 here is not a download checksum"
+      ],
+      "dependency_id": "plemoljp-console-nf",
+      "version_and_download_integrity_authority": "dependencies.json"
+    }
+  ],
+  "reviewed_t02": {
+    "status": "approved source implementation; not integrated in reference main",
+    "implementation": "lua/config/transparency.lua",
+    "implementation_sha256": "7185960d62ae8607fa33376ebd5335286d159af98527cf2440da61f834093410",
+    "entrypoint": "after/plugin/transparencia.lua",
+    "entrypoint_sha256": "6f5f6e3741c372cc4d6c2a0d919d83a8aa0796b869b4b547b5035b02fa473b6a",
+    "reference_test": "tests/bootstrap/fixtures/transparency-approved.lua",
+    "reference_test_sha256": "88a8539b07deec83ddba65e0068585a3a81a800c976005f18fd699f8243e710f",
+    "reference_document": "docs/transparencia.md",
+    "reference_document_sha256": "4432bf7b278c5f83830cc2a2f711e7e2d9051995a9dbf01bd907e5aaefa62f5c",
+    "dependencies": [
+      "Neovim vim APIs",
+      "config.machine_profile activation gate; no automatic profile"
+    ],
+    "note": "Approved local Lualine/theme deltas remain separate; never import them implicitly",
+    "retired_hook": "after/plugin/kitty-statusline.lua; baseline hash only or absent; inert reversible marker"
+  }
+}

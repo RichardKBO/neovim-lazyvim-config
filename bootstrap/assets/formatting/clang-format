@@ -1,0 +1,10 @@
+# Reviewed Allman defaults; project-local formatting takes precedence.
+BasedOnStyle: LLVM
+BreakBeforeBraces: Allman
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+AccessModifierOffset: -4
+AllowShortFunctionsOnASingleLine: None
+PointerAlignment: Left
+ColumnLimit: 100

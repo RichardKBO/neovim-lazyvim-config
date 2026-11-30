@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "scope": "planning only; no installers or productive activation",
+  "modules": [
+    {
+      "id": "kitty-fonts",
+      "status": "text-assets-ready",
+      "pending": [
+        "Pin and verify Kitty archive",
+        "Pin Console NF artifact, license bundle and checksum",
+        "Font rendering/compositor validation on ASUS"
+      ]
+    },
+    {
+      "id": "neovim-lazy",
+      "status": "planned",
+      "pending": [
+        "Verify Neovim artifact",
+        "Restore plugin origins/commits from lock",
+        "Controlled bootstrap without Lazy updates"
+      ]
+    },
+    {
+      "id": "themes-preferences",
+      "status": "lab-validated-assets",
+      "pending": [
+        "Publish approved local UI fidelity separately",
+        "Visual homologation of theme picker/Lualine/colors",
+        "Preserve existing theme selection; no mandatory theme"
+      ]
+    },
+    {
+      "id": "workspaces",
+      "status": "declarative-and-shell-assets-tested",
+      "pending": [
+        "Restore all real projects through project-migration",
+        "Review/activate shell integration explicitly",
+        "Full project browser remains future work"
+      ],
+      "create_initial_projects": false
+    },
+    {
+      "id": "toolchains",
+      "status": "planned",
+      "pending": [
+        "Resolve fixed artifacts and ownership conflicts",
+        "Install shared dependencies once, heavy jobs sequentially",
+        "Optional initial templates require explicit request after toolchain install"
+      ]
+    },
+    {
+      "id": "language-servers",
+      "status": "planned",
+      "pending": [
+        "Install sealed per-language versions",
+        "Verify actual executable/root in real projects"
+      ]
+    },
+    {
+      "id": "debug-tools",
+      "status": "planned",
+      "pending": [
+        "Adapters and C# net10.0 runner rebuild",
+        "F5/F6/F7/F8 homologation per existing support"
+      ]
+    },
+    {
+      "id": "menus-runners",
+      "status": "existing-code-preserved",
+      "pending": [
+        "Validate restored real projects and native A-library/B-consumer dependencies"
+      ]
+    },
+    {
+      "id": "kotlin-lsp-manager",
+      "status": "planned-not-implemented",
+      "requirements": [
+        "Install exact version into isolated version directory",
+        "Detect actual launcher including bin/intellij-server",
+        "Check official update metadata only on explicit request; no implicit latest",
+        "Verify artifact checksums and bundled licenses",
+        "Validate system JDK/bundled JBR compatibility",
+        "Use an explicit active reference; legacy highest-version scanning cannot implement rollback",
+        "Activate only after isolated LSP and DAP tests",
+        "Record prior active version/configuration and support controlled rollback"
+      ],
+      "dependency_id": "kotlin-lsp",
+      "version_authority": "dependencies.json"
+    },
+    {
+      "id": "homologation",
+      "status": "pending-new-notebook",
+      "pending": [
+        "Real Mint release, storage, drivers/session/compositor detection on arrival",
+        "All restored language projects, UI/fonts/clipboard and DAP verification"
+      ]
+    },
+    {
+      "id": "project-migration",
+      "status": "separate-future-MIG-DADOS-02",
+      "pending": [
+        "Private manifest/backups/integrity/restore tests",
+        "No copying, packaging or transfer in MIG-04C"
+      ],
+      "all_real_projects": true
+    }
+  ]
+}

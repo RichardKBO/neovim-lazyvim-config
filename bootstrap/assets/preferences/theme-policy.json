@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "selection_file": "tema-atual.json",
+  "existing_policy": "preserve",
+  "on_absent": "editor_default",
+  "initial_choice": null
+}
