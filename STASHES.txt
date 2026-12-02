@@ -1,0 +1,7 @@
+41c7867bade78474974fa667cea7968ce8dc8257	stash@{0}	On main: wip/ui-local-antes-u06-treesitter
+6345db523022df8a46d166e284e0125d79344f58	stash@{1}	On feat/auto-file-declarations: c15-backup-antes-sync-main
+72307f749d934a5bbac539a7a2857a6e997a5438	stash@{2}	On feat/go-audit: c12-backup-antes-sync-main
+6cf35e33220faaa06a9e6c41792be78850d98abe	stash@{3}	On feat/go-audit: WIP Go e transparencia antes dos temas Takuya - 2026-10-28
+16ee781d41d09991687d66a5eb18d13ba45282e4	stash@{4}	On feat/kitty-bubbles-lego: G00: preservar transparencia antes da auditoria Go
+66c2caec2c0044b9fe4cad40cddaca468fd9b268	stash@{5}	On feat/cpp-audit: C03.299: preservar transparencia antes de atualizar main
+79ac59b20b1605e0c0bf66bc4d6754557fc13af3	stash@{6}	On feat/typescript-audit: pendente: atualizacoes do lazy-lock para auditoria
