@@ -153,7 +153,7 @@ function M.gerar(dados)
   end
 end
 
-function M.criar()
+function M.criar(diretorio_padrao)
   local dados = {}
 
   local perguntas = {
@@ -165,7 +165,7 @@ function M.criar()
     {
       chave = "destino",
       texto = "Criar dentro da pasta: ",
-      padrao = vim.fn.getcwd(),
+      padrao = diretorio_padrao or vim.fn.getcwd(),
     },
     {
       chave = "pacote",

@@ -11,9 +11,10 @@ local function notificar(mensagem, nivel)
   vim.notify("Rust: " .. tostring(mensagem), nivel or vim.log.levels.INFO)
 end
 
-local function perguntar(mensagem, callback)
+local function perguntar(mensagem, callback, padrao)
   vim.ui.input({
     prompt = mensagem,
+    default = padrao,
   }, function(resposta)
     if not resposta then
       return
@@ -241,7 +242,7 @@ local function criar_crate_workspace(referencia, contexto)
   end)
 end
 
-local function criar_projeto_independente()
+function M.criar_projeto_independente(diretorio_padrao)
   selecionar_tipo(function(tipo)
     perguntar("Destino do projeto (caminho completo ou ~/): ", function(caminho)
       local manifesto, erro = crates.criar_independente(caminho, tipo)
@@ -252,7 +253,7 @@ local function criar_projeto_independente()
       end
 
       abrir_crate_criada(manifesto, tipo)
-    end)
+    end, diretorio_padrao and diretorio_padrao .. "/" or nil)
   end)
 end
 
@@ -327,7 +328,7 @@ function M.abrir()
 
   local contexto = cargo.contexto(referencia)
 
-  local opcoes = {}
+  local opcoes = { { id = "modelos", nome = "Modelos de projeto" } }
 
   if contexto then
     if possui_workspace(contexto) then
@@ -418,12 +419,14 @@ function M.abrir()
 
     local acao = escolhido.id
 
-    if acao == "crate_workspace" then
+    if acao == "modelos" then
+      require("config.project_generator").open("rust")
+    elseif acao == "crate_workspace" then
       criar_crate_workspace(referencia, contexto)
     elseif acao == "modulo" then
       criar_modulo(referencia)
     elseif acao == "independente" then
-      criar_projeto_independente()
+      M.criar_projeto_independente(require("config.workspace").projects("Rust"))
     elseif acao == "manifesto_crate" then
       abrir_arquivo(contexto.manifesto)
     elseif acao == "arquivos_crate" then

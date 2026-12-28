@@ -41,6 +41,20 @@ return {
       end
 
       clangd.root_markers = marcadores
+      if type(clangd.cmd) == "table" then
+        local consulta_configurada = false
+        for i, arg in ipairs(clangd.cmd) do
+          if arg == "--function-arg-placeholders" then
+            clangd.cmd[i] = "--function-arg-placeholders=1"
+          end
+          if arg == "--query-driver" or arg:match("^%-%-query%-driver=") then
+            consulta_configurada = true
+          end
+        end
+        if not consulta_configurada and vim.fn.executable("/usr/bin/g++") == 1 then
+          table.insert(clangd.cmd, "--query-driver=/usr/bin/g++,/usr/bin/c++")
+        end
+      end
       opts.servers.clangd = clangd
     end,
   },

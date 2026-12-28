@@ -169,8 +169,15 @@ function M.iniciar(arquivo)
     end)
   end
 
-  local id = vim.fn.jobstart({
-    php,
+  local cmd = { php }
+  local xdebug_so = vim.fn.expand("~/.local/opt/php-8.6.1/lib/xdebug.so")
+
+  if vim.fn.filereadable(xdebug_so) == 1 then
+    table.insert(cmd, "-d")
+    table.insert(cmd, "zend_extension=" .. xdebug_so)
+  end
+
+  vim.list_extend(cmd, {
     "-d",
     "xdebug.start_with_request=trigger",
     "-d",
@@ -181,7 +188,9 @@ function M.iniciar(arquivo)
     endereco,
     "-t",
     docroot,
-  }, {
+  })
+
+  local id = vim.fn.jobstart(cmd, {
     cwd = raiz,
     env = {
       XDEBUG_MODE = "debug",

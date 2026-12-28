@@ -1,0 +1,28 @@
+{
+  "name": "@PROJETO@",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "scripts": {
+    "start": "node --import tsx src/main.ts",
+    "test": "node --import tsx --test \"tests/**/*.test.ts\"",
+    "check": "tsc --noEmit && npm run lint",
+    "build": "tsc",
+    "lint": "oxlint src tests",
+    "format": "prettier --write src tests",
+    "format:check": "prettier --check src tests"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "oxlint": "1.97.0",
+    "prettier": "3.10.2",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
+  },
+  "dependencies": {
+    "fastify": "^5.12.9"
+  }
+}

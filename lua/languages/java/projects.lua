@@ -150,7 +150,7 @@ function M.gerar_maven(dados)
   return true, raiz, arquivos[2].caminho
 end
 
-function M.criar_maven()
+function M.criar_maven(diretorio_padrao)
   local dados = {}
 
   local perguntas = {
@@ -162,7 +162,7 @@ function M.criar_maven()
     {
       chave = "diretorio",
       texto = "Pasta onde criar o projeto: ",
-      padrao = vim.fn.getcwd(),
+      padrao = diretorio_padrao or vim.fn.getcwd(),
     },
     {
       chave = "group_id",

@@ -1,0 +1,24 @@
+{
+  "name": "@PROJETO@",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test",
+    "check": "tsc -p jsconfig.json --noEmit && npm run lint",
+    "lint": "oxlint src tests",
+    "format": "prettier --write src tests",
+    "format:check": "prettier --check src tests"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "oxlint": "1.97.0",
+    "prettier": "3.10.2",
+    "typescript": "7.0.2"
+  },
+  "browser": "./src/contador.js"
+}

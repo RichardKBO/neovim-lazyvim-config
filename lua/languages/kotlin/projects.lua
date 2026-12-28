@@ -154,7 +154,7 @@ function M.criar()
     {
       chave = "destino",
       texto = "Criar dentro da pasta: ",
-      padrao = vim.fn.expand("~/Projetos/Kotlin"),
+      padrao = require("config.workspace").projects("Kotlin"),
     },
     {
       chave = "pacote",

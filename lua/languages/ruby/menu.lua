@@ -110,20 +110,21 @@ function M.abrir()
   local arquivo = vim.api.nvim_buf_get_name(buffer)
 
   if vim.bo[buffer].filetype ~= "ruby" or arquivo == "" then
-    vim.notify("RubyMenu: abra um arquivo Ruby primeiro.", vim.log.levels.WARN)
+    require("config.project_generator").open("ruby")
     return
   end
 
   arquivo = vim.fn.fnamemodify(arquivo, ":p")
 
   local opcoes = {
+    require("config.project_generator").menu_item("ruby"),
     -- ====================================
     -- PROJETO E ESTRUTURA
     -- ====================================
     {
       nome = "Criar novo projeto Ruby (Simples / Bundler)",
       executar = function()
-        require("languages.ruby.projects").criar()
+        require("languages.ruby.projects").criar(require("config.workspace").projects("Ruby"))
       end,
     },
     {

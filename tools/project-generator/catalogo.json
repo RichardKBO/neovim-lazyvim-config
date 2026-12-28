@@ -1,0 +1,767 @@
+[
+  {
+    "id": "csharp",
+    "label": "CSharp",
+    "models": [
+      {
+        "dir": "cli",
+        "label": "Básico · Hello World com top-level statements",
+        "entry": "Program.cs",
+        "bases": []
+      },
+      {
+        "dir": "cli-main",
+        "label": "Básico · Hello World com Program.Main",
+        "entry": "Program.cs",
+        "bases": [
+          "cli"
+        ]
+      },
+      {
+        "dir": "estudos",
+        "label": "Estudos em C# com módulos e testes",
+        "entry": "src/App/Program.cs",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "biblioteca",
+        "label": "Biblioteca .NET com app de exemplo",
+        "entry": "src/App/Program.cs",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "api",
+        "label": "API HTTP com ASP.NET Core",
+        "entry": "src/App/Program.cs",
+        "framework": "ASP.NET Core",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "crud",
+        "label": "CRUD de tarefas em memória com MVC",
+        "entry": "src/App/Program.cs",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "razor",
+        "label": "Site Razor Pages",
+        "entry": "Program.cs",
+        "framework": "ASP.NET Core",
+        "dotnet": "webapp",
+        "args": [
+          "--no-https"
+        ]
+      },
+      {
+        "dir": "mvc",
+        "label": "Site ASP.NET Core MVC",
+        "entry": "Program.cs",
+        "framework": "ASP.NET Core",
+        "dotnet": "mvc",
+        "args": [
+          "--no-https"
+        ]
+      },
+      {
+        "dir": "blazor-server",
+        "label": "Blazor Web App · interatividade Server",
+        "entry": "Program.cs",
+        "framework": "Blazor",
+        "dotnet": "blazor",
+        "args": [
+          "--interactivity",
+          "Server",
+          "--no-https"
+        ]
+      },
+      {
+        "dir": "blazor-wasm",
+        "label": "Blazor WebAssembly independente",
+        "entry": "Program.cs",
+        "framework": "Blazor WebAssembly",
+        "dotnet": "blazorwasm",
+        "args": [
+          "--no-https"
+        ]
+      },
+      {
+        "dir": "api-controllers",
+        "label": "Web API ASP.NET Core com controllers",
+        "entry": "Program.cs",
+        "framework": "ASP.NET Core",
+        "dotnet": "webapi",
+        "args": [
+          "--use-controllers",
+          "--no-https"
+        ]
+      },
+      {
+        "dir": "grpc",
+        "label": "Serviço gRPC com ASP.NET Core",
+        "entry": "Program.cs",
+        "framework": "gRPC",
+        "dotnet": "grpc",
+        "args": []
+      },
+      {
+        "dir": "worker",
+        "label": "Worker Service .NET",
+        "entry": "Program.cs",
+        "framework": ".NET Worker",
+        "dotnet": "worker",
+        "args": []
+      },
+      {
+        "dir": "xunit",
+        "label": "Projeto de testes xUnit",
+        "entry": "UnitTest1.cs",
+        "framework": "xUnit",
+        "dotnet": "xunit",
+        "args": []
+      }
+    ]
+  },
+  {
+    "id": "dart",
+    "label": "Dart",
+    "models": [
+      {
+        "dir": "cli",
+        "label": "Básico · Hello World",
+        "entry": "bin/main.dart",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "estudos",
+        "label": "Estudos em Dart com módulos e testes",
+        "entry": "bin/main.dart",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "biblioteca",
+        "label": "Biblioteca Dart com exemplo",
+        "entry": "example/main.dart",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "crud",
+        "label": "CRUD de tarefas em memória com MVC",
+        "entry": "bin/main.dart",
+        "bases": [
+          "comum"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elixir",
+    "label": "Elixir",
+    "models": [
+      {
+        "dir": "script",
+        "label": "Básico · Hello World",
+        "entry": "main.exs",
+        "bases": []
+      },
+      {
+        "dir": "estudos",
+        "label": "Estudos em Elixir com módulos e ExUnit",
+        "entry": "scripts/run.exs",
+        "bases": [
+          "comum",
+          "mix"
+        ]
+      },
+      {
+        "dir": "cli",
+        "label": "CLI empacotável com escript",
+        "entry": "scripts/run.exs",
+        "bases": [
+          "comum",
+          "mix"
+        ]
+      },
+      {
+        "dir": "otp",
+        "label": "Aplicação OTP com Supervisor e GenServer",
+        "entry": "scripts/run.exs",
+        "bases": [
+          "comum",
+          "mix"
+        ]
+      },
+      {
+        "dir": "crud",
+        "label": "CRUD de tarefas em memória com MVC",
+        "entry": "scripts/run.exs",
+        "bases": [
+          "comum",
+          "mix"
+        ]
+      },
+      {
+        "dir": "plug",
+        "label": "API HTTP com Plug e Bandit",
+        "entry": "scripts/run.exs",
+        "framework": "Plug e Bandit",
+        "bases": [
+          "comum",
+          "mix"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "go",
+    "label": "Go",
+    "models": [
+      {
+        "dir": "cli",
+        "label": "Básico · Hello World",
+        "entry": "main.go",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "estudos",
+        "label": "Estudos com pacotes e testes",
+        "entry": "cmd/estudos/main.go",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "biblioteca",
+        "label": "Biblioteca Go com CLI de exemplo",
+        "entry": "cmd/exemplo/main.go",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "crud",
+        "label": "CRUD de tarefas em memória com MVC",
+        "entry": "cmd/tasks/main.go",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "http",
+        "label": "API HTTP com net/http",
+        "entry": "cmd/server/main.go",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "gin",
+        "label": "API HTTP com Gin",
+        "entry": "cmd/server/main.go",
+        "framework": "Gin",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "echo",
+        "label": "API HTTP com Echo",
+        "entry": "cmd/server/main.go",
+        "framework": "Echo",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "cobra",
+        "label": "CLI com Cobra",
+        "entry": "main.go",
+        "framework": "Cobra",
+        "bases": [
+          "comum"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "javascript",
+    "label": "JavaScript",
+    "models": [
+      {
+        "dir": "cli",
+        "label": "Básico · Hello World",
+        "entry": "main.js",
+        "bases": []
+      },
+      {
+        "dir": "estudos",
+        "label": "Estudos com módulos e testes",
+        "entry": "src/main.js",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "biblioteca",
+        "label": "Biblioteca ESM com exemplo e JSDoc",
+        "entry": "src/main.js",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "api",
+        "label": "API HTTP com Node, sem framework",
+        "entry": "src/main.js",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "site",
+        "label": "Site HTML, CSS e JavaScript",
+        "entry": "src/main.js",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "crud",
+        "label": "CRUD de tarefas em memória com MVC",
+        "entry": "src/main.js",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "express",
+        "label": "API HTTP com Express",
+        "entry": "src/main.js",
+        "framework": "Express",
+        "bases": [
+          "comum"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kotlin",
+    "label": "Kotlin",
+    "models": [
+      {
+        "dir": "cli",
+        "label": "Básico · Hello World",
+        "entry": "Main.kt",
+        "bases": []
+      },
+      {
+        "dir": "estudos",
+        "label": "Estudos Kotlin/JVM com módulos e testes",
+        "entry": "src/main/kotlin/estudos/Main.kt",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "biblioteca",
+        "label": "Biblioteca Kotlin/JVM com exemplo",
+        "entry": "src/main/kotlin/estudos/Main.kt",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "crud",
+        "label": "CRUD de tarefas em memória com MVC",
+        "entry": "src/main/kotlin/tasks/Main.kt",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "ktor",
+        "label": "API HTTP com Ktor e Netty",
+        "entry": "src/main/kotlin/web/Main.kt",
+        "framework": "Ktor",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "spring",
+        "label": "API HTTP com Spring Boot",
+        "entry": "src/main/kotlin/web/Main.kt",
+        "framework": "Spring Boot",
+        "bases": [
+          "comum"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ruby",
+    "label": "Ruby",
+    "models": [
+      {
+        "dir": "cli",
+        "label": "Básico · Hello World",
+        "entry": "main.rb",
+        "bases": []
+      },
+      {
+        "dir": "estudos",
+        "label": "Estudos com módulos e Minitest",
+        "entry": "src/bin/main.rb",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "biblioteca",
+        "label": "Biblioteca Ruby com CLI de exemplo",
+        "entry": "src/bin/main.rb",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "crud",
+        "label": "CRUD de tarefas em memória com MVC",
+        "entry": "src/bin/main.rb",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "sinatra",
+        "label": "API HTTP com Sinatra",
+        "entry": "src/bin/main.rb",
+        "framework": "Sinatra",
+        "bases": [
+          "comum"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rust",
+    "label": "Rust",
+    "models": [
+      {
+        "dir": "cli",
+        "label": "Básico · Hello World",
+        "entry": "src/main.rs",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "estudos",
+        "label": "Estudos com módulos e testes",
+        "entry": "src/main.rs",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "biblioteca",
+        "label": "Biblioteca Cargo com exemplo",
+        "entry": "examples/demo.rs",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "workspace",
+        "label": "Workspace Cargo com app e biblioteca",
+        "entry": "app/src/main.rs",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "crud",
+        "label": "CRUD de tarefas em memória com MVC",
+        "entry": "src/main.rs",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "axum",
+        "label": "API HTTP com Axum e Tokio",
+        "entry": "src/main.rs",
+        "framework": "Axum",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "actix",
+        "label": "API HTTP com Actix Web",
+        "entry": "src/main.rs",
+        "framework": "Actix Web",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "clap",
+        "label": "CLI com Clap",
+        "entry": "src/main.rs",
+        "framework": "Clap",
+        "bases": [
+          "comum"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "swift",
+    "label": "Swift",
+    "models": [
+      {
+        "dir": "cli",
+        "label": "Básico · Hello World",
+        "entry": "Sources/App/App.swift",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "estudos",
+        "label": "Estudos com módulos e testes",
+        "entry": "Sources/App/App.swift",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "biblioteca",
+        "label": "Biblioteca SwiftPM com executável de exemplo",
+        "entry": "Sources/Exemplo/Exemplo.swift",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "crud",
+        "label": "CRUD de tarefas em memória com MVC",
+        "entry": "Sources/App/App.swift",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "vapor",
+        "label": "API HTTP com Vapor",
+        "entry": "Sources/App/App.swift",
+        "framework": "Vapor",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "argument-parser",
+        "label": "CLI com Swift Argument Parser",
+        "entry": "Sources/App/App.swift",
+        "framework": "Swift Argument Parser",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "hummingbird",
+        "label": "API HTTP com Hummingbird",
+        "entry": "Sources/App/App.swift",
+        "framework": "Hummingbird",
+        "bases": [
+          "comum"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "typescript",
+    "label": "TypeScript",
+    "models": [
+      {
+        "dir": "cli",
+        "label": "Básico · Hello World",
+        "entry": "main.ts",
+        "bases": []
+      },
+      {
+        "dir": "estudos",
+        "label": "Estudos com módulos e testes",
+        "entry": "src/main.ts",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "biblioteca",
+        "label": "Biblioteca ESM com exemplo e tipos",
+        "entry": "src/main.ts",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "api",
+        "label": "API HTTP com Node, sem framework",
+        "entry": "src/main.ts",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "crud",
+        "label": "CRUD de tarefas em memória com MVC",
+        "entry": "src/main.ts",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "express",
+        "label": "API HTTP com Express",
+        "entry": "src/main.ts",
+        "framework": "Express",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "fastify",
+        "label": "API HTTP com Fastify",
+        "entry": "src/main.ts",
+        "framework": "Fastify",
+        "bases": [
+          "comum"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cpp",
+    "label": "C++",
+    "models": [
+      {
+        "dir": "cmake-testes",
+        "label": "Biblioteca C++ com CLI e testes em CMake",
+        "entry": "src/main.cpp",
+        "bases": [
+          "comum"
+        ]
+      },
+      {
+        "dir": "meson-testes",
+        "label": "Biblioteca C++ com CLI e testes em Meson",
+        "entry": "src/main.cpp",
+        "bases": [
+          "comum"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "php",
+    "label": "PHP",
+    "models": [
+      {
+        "dir": "cli",
+        "label": "Básico · Hello World",
+        "entry": "main.php",
+        "bases": []
+      },
+      {
+        "dir": "api",
+        "label": "API HTTP com PHP nativo",
+        "entry": "index.php",
+        "bases": []
+      }
+    ]
+  },
+  {
+    "id": "python",
+    "label": "Python",
+    "models": [
+      {
+        "dir": "cli",
+        "label": "Básico · Hello World",
+        "entry": "main.py",
+        "bases": []
+      },
+      {
+        "dir": "api",
+        "label": "API HTTP com a biblioteca padrão",
+        "entry": "main.py",
+        "bases": []
+      }
+    ]
+  },
+  {
+    "id": "zig",
+    "label": "Zig",
+    "models": [
+      {
+        "dir": "cli",
+        "label": "Executável e testes Zig",
+        "entry": "src/main.zig",
+        "bases": []
+      }
+    ]
+  },
+  {
+    "id": "sql",
+    "label": "SQL",
+    "models": [
+      {
+        "dir": "sqlite",
+        "label": "Script SQLite em memória",
+        "entry": "main.sql",
+        "bases": []
+      }
+    ]
+  },
+  {
+    "id": "html",
+    "label": "HTML",
+    "models": [
+      {
+        "dir": "site",
+        "label": "Página HTML",
+        "entry": "index.html",
+        "bases": []
+      }
+    ]
+  },
+  {
+    "id": "css",
+    "label": "CSS",
+    "models": [
+      {
+        "dir": "estilos",
+        "label": "Folha de estilo com página de prévia",
+        "entry": "style.css",
+        "bases": []
+      }
+    ]
+  }
+]

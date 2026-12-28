@@ -1,3 +1,6 @@
+local tarefas_workspace = require("config.workspace_tasks")
+tarefas_workspace.setup()
+
 -- ========================================
 -- F6 - EXECUTAR ARQUIVO ATUAL
 -- ========================================
@@ -7,6 +10,12 @@ vim.keymap.set("n", "<F6>", function()
 
   if arquivo == "" then
     vim.notify("Nenhum arquivo aberto.", vim.log.levels.WARN)
+    return
+  end
+
+  local tarefa = tarefas_workspace.identificar(arquivo)
+  if tarefa then
+    tarefas_workspace.executar(tarefa, arquivo)
     return
   end
 
@@ -54,13 +63,6 @@ vim.keymap.set("n", "<F6>", function()
   elseif extensao == "swift" then
     require("languages.swift.runner").executar(arquivo)
 
-  -- TypeScript
-  elseif extensao == "ts" then
-    require("languages.typescript.runner").executar(arquivo)
-
-  -- SQL
-  elseif extensao == "sql" then
-    require("languages.sql.runner").executar(arquivo)
   else
     vim.notify("Extensao nao configurada: ." .. extensao, vim.log.levels.WARN)
   end
@@ -82,6 +84,12 @@ vim.keymap.set("n", "<F8>", function()
     return
   end
 
+  local arquivo = vim.api.nvim_buf_get_name(0)
+  local linguagem = tarefas_workspace.identificar(arquivo)
+  if tarefas_workspace.depurar(linguagem, arquivo) then
+    return
+  end
+
   -- C/C++ possui F8 especifico no buffer.
   -- Quando indisponivel, o F8 global utiliza
   -- o mesmo debugger inteligente.
@@ -98,48 +106,30 @@ vim.keymap.set("n", "<F8>", function()
     return
   end
 
-  -- TypeScript - DEBUGGER CONTEXTUAL
-  if filetype == "typescript" then
-    local arquivo = vim.api.nvim_buf_get_name(0)
-    require("languages.typescript.dap").depurar(arquivo)
-    return
-  end
-
   -- Demais linguagens.
   dap.continue()
 end, {
   desc = "Iniciar ou continuar debugger",
 })
 
--- ========================================
--- MENU INTERATIVO C#
--- ========================================
+local project_menus = {
+  cm = { "CSharpMenu", "C#" },
+  cp = { "CPPMenu", "C++" },
+  gm = { "GoMenu", "Go" },
+  jm = { "JavaMenu", "Java" },
+  km = { "KotlinMenu", "Kotlin" },
+  ph = { "PHPMenu", "PHP" },
+  pm = { "PythonMenu", "Python" },
+  rb = { "RubyMenu", "Ruby" },
+  rm = { "RustMenu", "Rust" },
+  sf = { "SwiftMenu", "Swift" },
+}
 
-vim.keymap.set("n", "<leader>cm", function()
-  require("languages.csharp.menu").abrir()
-end, {
-  desc = "Abrir menu C#",
-})
-
--- ========================================
--- MENU INTERATIVO TYPESCRIPT
--- ========================================
-
-vim.keymap.set("n", "<leader>tm", function()
-  require("languages.typescript.menu").abrir()
-end, {
-  desc = "Abrir menu TypeScript",
-})
-
--- ========================================
--- MENU INTERATIVO SWIFT
--- ========================================
-
-vim.keymap.set("n", "<leader>sf", function()
-  require("languages.swift.menu").abrir()
-end, {
-  desc = "Abrir menu Swift",
-})
+for key, menu in pairs(project_menus) do
+  vim.keymap.set("n", "<leader>" .. key, "<cmd>" .. menu[1] .. "<cr>", {
+    desc = "Abrir menu " .. menu[2],
+  })
+end
 
 -- ========================================
 -- LAZYGIT - PROTECAO DE REPOSITORIO

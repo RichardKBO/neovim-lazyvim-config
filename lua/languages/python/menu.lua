@@ -92,11 +92,12 @@ function M.abrir()
   local arquivo = vim.api.nvim_buf_get_name(buffer)
 
   if vim.bo[buffer].filetype ~= "python" or arquivo == "" then
-    vim.notify("PythonMenu: abra um arquivo Python primeiro.", vim.log.levels.WARN)
+    require("config.project_generator").open("python")
     return
   end
 
   local opcoes = {
+    require("config.project_generator").menu_item("python"),
     {
       nome = "Executar arquivo atual (F6)",
       executar = function()

@@ -163,7 +163,7 @@ end
 -- INTERFACE INTERATIVA
 -- ========================================
 
-function M.criar()
+function M.criar(diretorio_padrao)
   local dados = {}
 
   vim.ui.input({
@@ -182,7 +182,7 @@ function M.criar()
 
     vim.ui.input({
       prompt = "Criar dentro da pasta: ",
-      default = vim.fn.getcwd(),
+      default = diretorio_padrao or vim.fn.getcwd(),
     }, function(destino)
       if destino == nil then
         return

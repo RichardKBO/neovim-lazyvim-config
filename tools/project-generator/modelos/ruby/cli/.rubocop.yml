@@ -1,0 +1,17 @@
+AllCops:
+  TargetRubyVersion: 4.0
+  ParserEngine: parser_prism
+  NewCops: enable
+  SuggestExtensions: false
+  Exclude:
+    - "vendor/**/*"
+    - ".ruby-lsp/**/*"
+
+Style/Documentation:
+  Enabled: false
+
+Style/FrozenStringLiteralComment:
+  Enabled: false
+
+Style/StringLiterals:
+  EnforcedStyle: double_quotes

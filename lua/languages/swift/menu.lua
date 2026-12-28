@@ -11,7 +11,7 @@ local function avisar(mensagem, nivel)
 end
 
 local function pasta_projetos()
-  return vim.fs.joinpath(vim.fn.expand("~"), "Projetos", "Swift")
+  return require("config.workspace").projects("Swift")
 end
 
 -- Abrir o arquivo principal de um projeto SwiftPM.
@@ -44,7 +44,7 @@ local function abrir_arquivo_do_projeto(raiz)
 end
 
 -- Criar um pacote executavel usando SwiftPM.
-local function criar_projeto()
+function M.criar_projeto()
   local swift = vim.fn.exepath("swift")
 
   if swift == "" then
@@ -175,9 +175,10 @@ function M.abrir()
   local arquivo = vim.api.nvim_buf_get_name(buffer)
 
   local opcoes = {
+    require("config.project_generator").menu_item("swift"),
     {
       nome = "Criar novo projeto Swift",
-      executar = criar_projeto,
+      executar = M.criar_projeto,
     },
     {
       nome = "Executar arquivo Swift atual (F6)",

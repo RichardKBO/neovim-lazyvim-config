@@ -213,7 +213,7 @@ end
 -- INTERFACE DE CRIACAO
 -- ========================================
 
-function M.criar()
+function M.criar(diretorio_padrao)
   vim.ui.select(modelos, {
     prompt = "Ruby - Criar novo projeto",
 
@@ -238,7 +238,7 @@ function M.criar()
       {
         chave = "diretorio",
         texto = "Pasta onde criar o projeto: ",
-        padrao = vim.fn.getcwd(),
+        padrao = diretorio_padrao or vim.fn.getcwd(),
       },
       {
         chave = "versao",

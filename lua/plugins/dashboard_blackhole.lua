@@ -38,7 +38,7 @@ return {
     "folke/snacks.nvim",
 
     dependencies = {
-      "amansingh-afk/milli.nvim",
+      { "amansingh-afk/milli.nvim", commit = "b69890078dfde44cf71d192bbb02027f81aff1b1" },
     },
 
     opts = function(_, opts)

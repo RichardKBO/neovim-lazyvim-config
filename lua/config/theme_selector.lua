@@ -10,7 +10,6 @@ local arquivo_preferencia = vim.fn.stdpath("config") .. "/tema-atual.json"
 local temas = {
   -- Temas nativos
   { nome = "Retrobox", tema = "retrobox" },
-  { nome = "Desert", tema = "desert" },
 
   -- Material
   { nome = "Material Darker", tema = "material", estilo = "darker" },
@@ -20,91 +19,33 @@ local temas = {
 
   -- Tokyo Night
   { nome = "Tokyo Night", tema = "tokyonight" },
-  { nome = "Tokyo Night Moon", tema = "tokyonight-moon" },
-  { nome = "Tokyo Night Storm", tema = "tokyonight-storm" },
   { nome = "Tokyo Night Night", tema = "tokyonight-night" },
 
   -- Outros temas escuros
   { nome = "Dracula", tema = "dracula" },
   { nome = "Dracula Soft", tema = "dracula-soft" },
-  { nome = "Monokai Pro", tema = "monokai-pro" },
   { nome = "Night Owl", tema = "night-owl" },
   { nome = "Synthwave '84", tema = "synthwave84" },
+  { nome = "Synthwave '84 Delta", tema = "synthwave84-delta" },
+  { nome = "Synthwave '84 High Contrast", tema = "synthwave84-high-contrast" },
   { nome = "Horizon", tema = "horizon" },
   { nome = "Prism Dark", tema = "prism" },
   { nome = "Omni", tema = "omni" },
   { nome = "Spaceduck", tema = "spaceduck" },
 
-  -- Miasma
-  { nome = "Miasma", tema = "miasma" },
-
-  -- Melange
-  { nome = "Melange Dark", tema = "melange" },
+  -- Solarized Osaka
+  { nome = "Takuya — Clássico", tema = "solarized-osaka" },
+  { nome = "Takuya — Escuro", tema = "solarized-osaka-vivid" },
 
   -- Kanagawa
   { nome = "Kanagawa Wave", tema = "kanagawa-wave" },
   { nome = "Kanagawa Dragon", tema = "kanagawa-dragon" },
-
-  -- Oxocarbon
-  { nome = "Oxocarbon Dark", tema = "oxocarbon" },
-
-  -- Gruvbox Material: paleta Material
-  {
-    nome = "Gruvbox Material Hard",
-    tema = "gruvbox-material",
-    contraste = "hard",
-    paleta = "material",
-  },
-  {
-    nome = "Gruvbox Material Medium",
-    tema = "gruvbox-material",
-    contraste = "medium",
-    paleta = "material",
-  },
-  {
-    nome = "Gruvbox Material Soft",
-    tema = "gruvbox-material",
-    contraste = "soft",
-    paleta = "material",
-  },
-
-  -- Gruvbox Material: paleta Mix
-  {
-    nome = "Gruvbox Mix Hard",
-    tema = "gruvbox-material",
-    contraste = "hard",
-    paleta = "mix",
-  },
-  {
-    nome = "Gruvbox Mix Medium",
-    tema = "gruvbox-material",
-    contraste = "medium",
-    paleta = "mix",
-  },
-  {
-    nome = "Gruvbox Mix Soft",
-    tema = "gruvbox-material",
-    contraste = "soft",
-    paleta = "mix",
-  },
 
   -- Gruvbox Material: paleta Original
   {
     nome = "Gruvbox Original Hard",
     tema = "gruvbox-material",
     contraste = "hard",
-    paleta = "original",
-  },
-  {
-    nome = "Gruvbox Original Medium",
-    tema = "gruvbox-material",
-    contraste = "medium",
-    paleta = "original",
-  },
-  {
-    nome = "Gruvbox Original Soft",
-    tema = "gruvbox-material",
-    contraste = "soft",
     paleta = "original",
   },
 }

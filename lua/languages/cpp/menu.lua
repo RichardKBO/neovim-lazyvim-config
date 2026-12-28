@@ -282,7 +282,7 @@ function M.abrir()
   local eh_projeto = sistema == "meson" or sistema == "cmake"
   local eh_codigo = eh_codigo_cpp(arquivo)
 
-  local opcoes = {}
+  local opcoes = { require("config.project_generator").menu_item("cpp") }
 
   -- ========================================
   -- CRIACAO DE PROJETOS
@@ -291,13 +291,13 @@ function M.abrir()
   -- Meson e o sistema preferencial
   -- para projetos novos.
   adicionar(opcoes, "Criar novo projeto C++ (Meson)", function()
-    projetos.criar("meson")
+    projetos.criar("meson", require("config.workspace").projects("C++"))
   end)
 
   -- Preservar o gerador CMake
   -- durante a migracao.
   adicionar(opcoes, "Criar novo projeto C++ (CMake)", function()
-    projetos.criar("cmake")
+    projetos.criar("cmake", require("config.workspace").projects("C++"))
   end)
 
   adicionar(opcoes, "Ajuda — Dependências Meson", function()

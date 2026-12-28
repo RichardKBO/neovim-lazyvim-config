@@ -17,6 +17,7 @@ function M.abrir()
   local fontes_kotlin = tipos.localizar_fontes(arquivo)
 
   local opcoes = {
+    require("config.project_generator").menu_item("kotlin"),
     {
       nome = "Criar novo projeto Kotlin",
       executar = function()
