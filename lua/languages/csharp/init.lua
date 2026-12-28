@@ -7,19 +7,7 @@
 
 local M = {}
 
-function M.setup()
-  -- ========================================
-  -- DIAGNOSTICOS INLINE
-  -- ========================================
-
-  -- Registrar os eventos antes de habilitar
-  -- o LSP, para acompanhar novas conexoes.
-  require("languages.csharp.diagnostics").setup()
-
-  -- ========================================
-  -- CONFIGURACAO DO ROSLYN
-  -- ========================================
-
+function M.configurar_lsp()
   vim.lsp.config("roslyn", {
     cmd = {
       vim.fn.expand("~/.dotnet/tools/roslyn-language-server"),
@@ -37,11 +25,10 @@ function M.setup()
       "global.json",
     },
   })
+end
 
-  -- ========================================
-  -- HABILITAR ROSLYN
-  -- ========================================
-
+function M.setup()
+  require("languages.csharp.diagnostics").setup()
   vim.lsp.enable("roslyn")
 end
 

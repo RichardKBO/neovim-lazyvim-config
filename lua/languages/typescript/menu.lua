@@ -32,7 +32,7 @@ local function executar_comando(comando, raiz, ao_concluir)
   end)
 end
 
-local function criar_projeto()
+function M.criar_projeto()
   local npm = vim.fn.exepath("npm")
 
   if npm == "" then
@@ -54,7 +54,7 @@ local function criar_projeto()
       return
     end
 
-    local base = vim.fs.joinpath(vim.fn.expand("~"), "Projetos", "TypeScript")
+    local base = require("config.workspace").projects("TypeScript")
 
     local raiz = vim.fs.joinpath(base, nome)
 
@@ -129,53 +129,6 @@ local function criar_projeto()
       )
     end)
   end)
-end
-
-function M.abrir()
-  local buffer = vim.api.nvim_get_current_buf()
-  local arquivo = vim.api.nvim_buf_get_name(buffer)
-
-  local opcoes = {
-    {
-      nome = "Criar novo projeto TypeScript",
-      executar = criar_projeto,
-    },
-    {
-      nome = "Executar arquivo .ts atual (F6)",
-      executar = function()
-        if not vim.api.nvim_buf_is_valid(buffer) or vim.api.nvim_get_current_buf() ~= buffer then
-          avisar("O buffer original mudou.", vim.log.levels.WARN)
-          return
-        end
-
-        if vim.fn.fnamemodify(arquivo, ":e"):lower() ~= "ts" then
-          avisar("Abra um arquivo .ts primeiro.", vim.log.levels.WARN)
-          return
-        end
-
-        require("languages.typescript.runner").executar(arquivo)
-      end,
-    },
-  }
-
-  vim.ui.select(opcoes, {
-    prompt = "TypeScript - Gerenciamento de projetos",
-    format_item = function(item)
-      return item.nome
-    end,
-  }, function(escolha)
-    if escolha then
-      vim.schedule(escolha.executar)
-    end
-  end)
-end
-
-function M.setup()
-  vim.api.nvim_create_user_command("TypeScriptMenu", function()
-    M.abrir()
-  end, {
-    desc = "Abrir gerenciamento de projetos TypeScript",
-  })
 end
 
 return M

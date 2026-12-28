@@ -20,13 +20,13 @@ function M.abrir()
     {
       nome = "Criar novo projeto Maven",
       executar = function()
-        projetos.criar_maven()
+        projetos.criar_maven(require("config.workspace").projects("Java"))
       end,
     },
     {
       nome = "Criar novo projeto Gradle",
       executar = function()
-        gradle_projetos.criar()
+        gradle_projetos.criar(require("config.workspace").projects("Java"))
       end,
     },
   }

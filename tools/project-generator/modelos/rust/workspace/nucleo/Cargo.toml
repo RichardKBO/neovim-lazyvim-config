@@ -1,0 +1,4 @@
+[package]
+name = "nucleo"
+edition.workspace = true
+version.workspace = true

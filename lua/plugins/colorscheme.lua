@@ -139,4 +139,14 @@ return {
       vim.g.gruvbox_material_statusline_style = "mix"
     end,
   },
+
+  {
+    "craftzdog/solarized-osaka.nvim",
+    lazy = false,
+    priority = 1000,
+    commit = "a21176efde15fab21fabda0bf2ba123ed6d7332d",
+    opts = {
+      transparent = false,
+    },
+  },
 }

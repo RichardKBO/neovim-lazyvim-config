@@ -1,3 +1,8 @@
+require("config.project_generator").setup()
+vim.api.nvim_create_user_command("CSharpMenu", function()
+  require("languages.csharp.menu").abrir()
+end, { desc = "Abrir menu C#" })
+
 -- ========================================
 -- RUBY
 -- ========================================
@@ -100,13 +105,6 @@ require("languages.swift.lsp").setup()
 
 -- Registrar o comando :SwiftMenu.
 require("languages.swift.menu").setup()
-
--- ========================================
--- TYPESCRIPT
--- ========================================
-
--- Registrar o comando :TypeScriptMenu.
-require("languages.typescript.menu").setup()
 
 -- ========================================
 -- APARENCIA E CENTRAL DE ATALHOS

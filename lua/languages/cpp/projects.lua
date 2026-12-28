@@ -361,7 +361,7 @@ end
 -- Sem argumento: preserva o CMake antigo.
 -- Com "meson": cria projeto Meson.
 
-function M.criar(sistema)
+function M.criar(sistema, diretorio_padrao)
   sistema = sistema or "cmake"
 
   if not sistema_valido(sistema) then
@@ -389,7 +389,7 @@ function M.criar(sistema)
 
     vim.ui.input({
       prompt = "Criar dentro da pasta: ",
-      default = vim.fn.getcwd(),
+      default = diretorio_padrao or vim.fn.getcwd(),
     }, function(destino)
       if destino == nil then
         return

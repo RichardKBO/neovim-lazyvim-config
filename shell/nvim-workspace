@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+source "${XDG_CONFIG_HOME:-$HOME/.config}/nvim/shell/workspaces.bash"
+shortcut="${0##*/}"
+if [[ "$shortcut" == nvim-workspace ]]; then
+  if (( $# == 0 )); then
+    printf '%s\n' 'Uso: nvim-workspace <atalho> [argumentos]' >&2
+    exit 2
+  fi
+  shortcut="$1"
+  shift
+fi
+case "$shortcut" in
+  *-nvim|nvim-projetos|nvim-sqlite|nvim-mysql) ;;
+  *) exit 2 ;;
+esac
+if ! declare -F -- "$shortcut" >/dev/null; then
+  printf '%s\n' 'Atalho desconhecido.' >&2
+  exit 2
+fi
+"$shortcut" "$@"

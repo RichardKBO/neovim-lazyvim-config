@@ -42,6 +42,16 @@ return {
   {
     "folke/snacks.nvim",
 
+    keys = {
+      {
+        "<leader>fe",
+        function()
+          require("config.snacks.explorer_root").toggle()
+        end,
+        desc = "Explorer Snacks (raiz do projeto)",
+      },
+    },
+
     opts = {
       -- Dashboard original do LazyVim
       dashboard = {

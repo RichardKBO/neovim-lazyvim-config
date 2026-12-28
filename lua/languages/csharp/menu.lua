@@ -40,7 +40,7 @@ end
 -- CRIAR PROJETO PELO TEMPLATE OFICIAL
 -- ========================================
 
-local function criar_projeto()
+function M.criar_projeto(diretorio_padrao)
   local tipos = {
     {
       nome = "Console - top-level statements",
@@ -77,7 +77,7 @@ local function criar_projeto()
       return
     end
 
-    local sugerido = obter_diretorio_base()
+    local sugerido = diretorio_padrao or obter_diretorio_base()
 
     local entrada = vim.fn.input("Diretorio pai do projeto: ", sugerido, "dir")
 
@@ -329,6 +329,7 @@ end
 
 function M.abrir()
   local opcoes = {
+    "Modelos de projeto",
     "Criar projeto C#",
     "Criar solucao C# (.sln / .slnx)",
     "Adicionar projeto a solucao",
@@ -350,8 +351,10 @@ function M.abrir()
       return
     end
 
-    if escolha == "Criar projeto C#" then
-      criar_projeto()
+    if escolha == "Modelos de projeto" then
+      require("config.project_generator").open("csharp")
+    elseif escolha == "Criar projeto C#" then
+      M.criar_projeto(require("config.workspace").projects("CSharp"))
     elseif escolha == "Criar solucao C# (.sln / .slnx)" then
       criar_solucao()
     elseif escolha == "Adicionar projeto a solucao" then

@@ -181,10 +181,11 @@ function M.abrir()
   -- ========================================
 
   local opcoes = {
+    require("config.project_generator").menu_item("go"),
     {
       nome = "Criar novo projeto Go",
       executar = function()
-        projetos.criar()
+        projetos.criar(require("config.workspace").projects("Go"))
       end,
     },
   }

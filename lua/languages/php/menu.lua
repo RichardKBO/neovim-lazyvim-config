@@ -120,14 +120,12 @@ function M.abrir()
   local arquivo = vim.api.nvim_buf_get_name(buffer)
 
   if vim.bo[buffer].filetype ~= "php" or arquivo == "" then
-    vim.notify(
-      "PHPMenu: abra um arquivo PHP primeiro.",
-      vim.log.levels.WARN
-    )
+    require("config.project_generator").open("php")
     return
   end
 
   local opcoes = {
+    require("config.project_generator").menu_item("php"),
     {
       nome = "Executar arquivo atual (F6)",
       executar = function()

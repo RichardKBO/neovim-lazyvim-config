@@ -31,6 +31,17 @@ function M.setup()
     command = adaptador,
   }
 
+  local xdebug_so = vim.fn.expand("~/.local/opt/php-8.6.1/lib/xdebug.so")
+  local runtime_args = {
+    "-d",
+    "xdebug.start_with_request=yes",
+  }
+
+  if vim.fn.filereadable(xdebug_so) == 1 then
+    table.insert(runtime_args, 1, "zend_extension=" .. xdebug_so)
+    table.insert(runtime_args, 1, "-d")
+  end
+
   dap.configurations.php = {
     {
       name = "PHP: depurar arquivo atual",
@@ -41,10 +52,7 @@ function M.setup()
       cwd = encontrar_raiz,
 
       runtimeExecutable = "php",
-      runtimeArgs = {
-        "-d",
-        "xdebug.start_with_request=yes",
-      },
+      runtimeArgs = runtime_args,
 
       port = 0,
       stopOnEntry = false,

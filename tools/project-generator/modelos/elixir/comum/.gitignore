@@ -1,0 +1,8 @@
+/_build/
+/deps/
+/cover/
+/doc/
+/.elixir_ls/
+/.expert/
+*.ez
+erl_crash.dump

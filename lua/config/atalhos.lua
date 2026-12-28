@@ -6,12 +6,13 @@ local linhas_base = {
   "",
   "[EXECUCAO E DEBUG]",
   "  F5            Adicionar/remover breakpoint",
-  "  F6            Executar arquivo atual",
+  "  F6            Executar ou pré-visualizar conforme o contexto",
   "  F7            Gerenciar projeto (conforme linguagem)",
   "  F8            Iniciar/continuar depuracao",
   "",
   "[NAVEGACAO]",
-  "  Espaco + e    Abrir Snacks Explorer",
+  "  Espaco + e    Abrir Explorer na raiz do projeto",
+  "  Espaco + E    Abrir Explorer no diretório atual",
   "  Espaco + f f  Pesquisar arquivos",
   "  :e arquivo    Abrir arquivo",
   "  :bnext        Proximo buffer",
@@ -20,7 +21,6 @@ local linhas_base = {
   "[CODIGO E LSP]",
   "  Espaco + r n  Renomear simbolo (inc-rename)",
   "  Espaco + c r  Renomear simbolo (LSP)",
-  "  Espaco + c m  Abrir menu C#",
   "  :LspInfo      Verificar servidores LSP",
   "  :checkhealth  Diagnostico do Neovim",
   "",
@@ -30,6 +30,18 @@ local linhas_base = {
   "  :colorscheme  Escolher tema pelo nome",
   "",
   "[GERENCIAMENTO]",
+  "  :NovoProjeto  Criar projeto por linguagem e modelo",
+  "  Espaco + p n  Abrir gerador de projetos",
+  "  Espaco + c m / c p   C# / C++",
+  "  Espaco + j m / k m   Java / Kotlin",
+  "  Espaco + g m / r m   Go / Rust",
+  "  Espaco + r b / s f   Ruby / Swift",
+  "  Espaco + p h / p m   PHP / Python",
+  "  Espaco + j s / t m   JavaScript / TypeScript",
+  "  Espaco + d m / x m   Dart / Elixir",
+  "  Espaco + z m / p q   Zig / SQL",
+  "  Espaco + p l         Lua",
+  "  Espaco + h m / h c   HTML / CSS",
   "  :Lazy         Gerenciar plugins",
   "  :Lazy install Instalar plugins ausentes",
   "  :Lazy update  Atualizar plugins",
@@ -140,17 +152,9 @@ local function montar_linhas(buffer_origem)
     })
   end
 
-  -- TypeScript: exibir somente quando o buffer for TypeScript.
-  if tipo_arquivo == "typescript" then
-    inserir_secao(linhas, {
-      "[TYPESCRIPT]",
-      "  Espaco + t m  Abrir TypeScriptMenu",
-      "  :TypeScriptMenu Criar e gerenciar projetos TypeScript",
-      "  F5            Adicionar/remover breakpoint",
-      "  F6            Executar arquivo .ts atual",
-      "  F8            Depurar arquivo .ts atual",
-      "",
-    })
+  local ajuda = require("config.workspace_tasks").ajuda(vim.api.nvim_buf_get_name(buffer_origem))
+  if ajuda then
+    inserir_secao(linhas, ajuda)
   end
 
   return linhas

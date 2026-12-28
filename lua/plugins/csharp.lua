@@ -9,6 +9,11 @@ return {
 
     ft = { "cs" },
 
+    init = function()
+      -- O plugin habilita seu LSP antes de executar config.
+      require("languages.csharp").configurar_lsp()
+    end,
+
     opts = {
       args = {
         "--stdio",
