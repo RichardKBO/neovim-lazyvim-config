@@ -1,0 +1,24 @@
+{
+  "models": ["shelf", "web", "flutter-web", "flutter-android", "flutter-package"],
+  "packages": [
+    {"id":"http","name":"HTTP · cliente","group":"HTTP","package":"http"},
+    {"id":"dio","name":"Dio · cliente HTTP","group":"HTTP","package":"dio"},
+    {"id":"websocket","name":"WebSocket Channel","group":"HTTP","package":"web_socket_channel"},
+    {"id":"shelf-websocket","name":"WebSocket para Shelf","group":"Backend","package":"shelf_web_socket","requires":"shelf"},
+    {"id":"shelf-static","name":"Arquivos estáticos com Shelf","group":"Backend","package":"shelf_static","requires":"shelf"},
+    {"id":"shelf-router","name":"Shelf Router","group":"Backend","package":"shelf_router","requires":"shelf"},
+    {"id":"postgres","name":"PostgreSQL","group":"Banco de dados","package":"postgres","requires":"shelf"},
+    {"id":"sqlite3","name":"SQLite3","group":"Banco de dados","package":"sqlite3","requires":"shelf"},
+    {"id":"redis","name":"Redis","group":"Banco de dados","package":"redis","requires":"shelf"},
+    {"id":"jwt","name":"JWT","group":"Autenticação","package":"dart_jsonwebtoken"},
+    {"id":"json","name":"Json Annotation","group":"Serialização","package":"json_annotation"},
+    {"id":"logging","name":"Logging","group":"Observabilidade","package":"logging"},
+    {"id":"intl","name":"Intl · localização","group":"Frontend","package":"intl"},
+    {"id":"go-router","name":"Go Router para Flutter","group":"Frontend","package":"go_router","requires":"flutter"},
+    {"id":"riverpod","name":"Riverpod para Flutter","group":"Frontend","package":"flutter_riverpod","requires":"flutter"},
+    {"id":"provider","name":"Provider para Flutter","group":"Frontend","package":"provider","requires":"flutter"},
+    {"id":"mocktail","name":"Mocktail · testes","group":"Testes","package":"mocktail","dev":true},
+    {"id":"json-generator","name":"Json Serializable · gerador","group":"Ferramentas","package":"json_serializable","dev":true},
+    {"id":"build-runner","name":"Build Runner","group":"Ferramentas","package":"build_runner","dev":true}
+  ]
+}

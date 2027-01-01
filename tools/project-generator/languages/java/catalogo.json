@@ -1,0 +1,34 @@
+{
+  "id": "java",
+  "label": "Java",
+  "models": [
+    {
+      "dir": "spring-rest",
+      "label": "Spring Boot · API REST",
+      "entry": "src/main/java/__package__/Application.java",
+      "framework": "Spring Boot",
+      "bases": []
+    },
+    {
+      "dir": "spring-mvc",
+      "label": "Spring Boot · MVC e Thymeleaf",
+      "entry": "src/main/java/__package__/Application.java",
+      "framework": "Spring Boot e Thymeleaf",
+      "bases": []
+    },
+    {
+      "dir": "quarkus",
+      "label": "Quarkus · API REST",
+      "entry": "src/main/java/__package__/HealthResource.java",
+      "framework": "Quarkus",
+      "bases": []
+    },
+    {
+      "dir": "micronaut",
+      "label": "Micronaut · API REST",
+      "entry": "src/main/java/__package__/Application.java",
+      "framework": "Micronaut",
+      "bases": []
+    }
+  ]
+}

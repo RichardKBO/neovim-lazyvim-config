@@ -1,0 +1,13 @@
+[
+  {"id":"fluent-postgres","name":"Fluent · PostgreSQL","group":"Banco de dados","requires":"vapor","products":[["vapor/fluent","4.0.0","Fluent"],["vapor/fluent-postgres-driver","2.0.0","FluentPostgresDriver"]]},
+  {"id":"fluent-sqlite","name":"Fluent · SQLite","group":"Banco de dados","requires":"vapor","products":[["vapor/fluent","4.0.0","Fluent"],["vapor/fluent-sqlite-driver","4.0.0","FluentSQLiteDriver"]]},
+  {"id":"fluent-mysql","name":"Fluent · MySQL","group":"Banco de dados","requires":"vapor","products":[["vapor/fluent","4.0.0","Fluent"],["vapor/fluent-mysql-driver","4.0.0","FluentMySQLDriver"]]},
+  {"id":"leaf","name":"Leaf · templates HTML","group":"Frontend","requires":"vapor","products":[["vapor/leaf","4.0.0","Leaf"]]},
+  {"id":"vapor-redis","name":"Vapor Redis","group":"Banco de dados","requires":"vapor","products":[["vapor/redis","4.0.0","Redis"]]},
+  {"id":"queues","name":"Vapor Queues · tarefas em fila","group":"Integração","requires":"vapor","products":[["vapor/queues","1.0.0","Queues"]]},
+  {"id":"hummingbird-websocket","name":"Hummingbird WebSocket","group":"HTTP","requires":"hummingbird","products":[["hummingbird-project/hummingbird-websocket","2.0.0","HummingbirdWebSocket"]]},
+  {"id":"async-http-client","name":"Async HTTP Client","group":"HTTP","products":[["swift-server/async-http-client","1.0.0","AsyncHTTPClient"]]},
+  {"id":"swift-log","name":"SwiftLog","group":"Observabilidade","products":[["apple/swift-log","1.0.0","Logging"]]},
+  {"id":"swift-metrics","name":"Swift Metrics","group":"Observabilidade","products":[["apple/swift-metrics","2.0.0","Metrics"]]},
+  {"id":"postgres-nio","name":"PostgresNIO · cliente PostgreSQL","group":"Banco de dados","products":[["vapor/postgres-nio","1.0.0","PostgresNIO"]]}
+]

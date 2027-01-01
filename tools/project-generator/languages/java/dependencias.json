@@ -1,0 +1,35 @@
+{
+  "models": ["spring-rest", "spring-mvc"],
+  "packages": [
+    {
+      "id": "spring-data-jpa",
+      "name": "Spring Data JPA · ORM",
+      "group": "Banco de dados",
+      "package": "org.springframework.boot:spring-boot-starter-data-jpa"
+    },
+    {
+      "id": "spring-security",
+      "name": "Spring Security",
+      "group": "Autenticação",
+      "package": "org.springframework.boot:spring-boot-starter-security"
+    },
+    {
+      "id": "spring-validation",
+      "name": "Spring Validation",
+      "group": "Validação",
+      "package": "org.springframework.boot:spring-boot-starter-validation"
+    },
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL JDBC",
+      "group": "Banco de dados",
+      "package": "org.postgresql:postgresql"
+    },
+    {
+      "id": "h2",
+      "name": "H2 · banco em memória",
+      "group": "Banco de dados",
+      "package": "com.h2database:h2"
+    }
+  ]
+}

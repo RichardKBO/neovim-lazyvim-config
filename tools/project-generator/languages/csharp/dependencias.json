@@ -1,0 +1,22 @@
+{
+  "models": ["api", "razor", "mvc", "blazor-server", "blazor-auto", "blazor-wasm", "api-controllers", "grpc"],
+  "packages": [
+    {"id":"ef-sqlite","name":"EF Core · SQLite","group":"Banco de dados","package":"Microsoft.EntityFrameworkCore.Sqlite"},
+    {"id":"ef-sqlserver","name":"EF Core · SQL Server","group":"Banco de dados","package":"Microsoft.EntityFrameworkCore.SqlServer"},
+    {"id":"ef-postgres","name":"EF Core · PostgreSQL","group":"Banco de dados","package":"Npgsql.EntityFrameworkCore.PostgreSQL"},
+    {"id":"ef-design","name":"EF Core · ferramentas de migração","group":"Banco de dados","package":"Microsoft.EntityFrameworkCore.Design"},
+    {"id":"dapper","name":"Dapper · SQL","group":"Banco de dados","package":"Dapper"},
+    {"id":"npgsql","name":"Npgsql · driver PostgreSQL","group":"Banco de dados","package":"Npgsql"},
+    {"id":"redis","name":"StackExchange.Redis","group":"Banco de dados","package":"StackExchange.Redis"},
+    {"id":"mongo","name":"Driver MongoDB","group":"Banco de dados","package":"MongoDB.Driver"},
+    {"id":"openapi","name":"ASP.NET Core OpenAPI","group":"Documentação","package":"Microsoft.AspNetCore.OpenApi"},
+    {"id":"scalar","name":"Scalar · interface OpenAPI","group":"Documentação","package":"Scalar.AspNetCore"},
+    {"id":"swagger","name":"Swashbuckle · Swagger UI","group":"Documentação","package":"Swashbuckle.AspNetCore"},
+    {"id":"jwt","name":"Autenticação JWT Bearer","group":"Autenticação","package":"Microsoft.AspNetCore.Authentication.JwtBearer"},
+    {"id":"json","name":"Newtonsoft.Json","group":"Dados","package":"Newtonsoft.Json"},
+    {"id":"validator","name":"FluentValidation · injeção de dependências","group":"Validação","package":"FluentValidation.DependencyInjectionExtensions"},
+    {"id":"serilog","name":"Serilog para ASP.NET Core","group":"Observabilidade","package":"Serilog.AspNetCore"},
+    {"id":"httppolly","name":"Resiliência para clientes HTTP","group":"HTTP","package":"Microsoft.Extensions.Http.Resilience"},
+    {"id":"testing","name":"ASP.NET Core · testes de integração","group":"Testes","package":"Microsoft.AspNetCore.Mvc.Testing"}
+  ]
+}

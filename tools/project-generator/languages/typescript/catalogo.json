@@ -1,0 +1,66 @@
+{
+  "id": "typescript",
+  "label": "TypeScript",
+  "models": [
+    {
+      "dir": "react",
+      "label": "Frontend React com Vite",
+      "entry": "src/main.tsx",
+      "framework": "React",
+      "scaffold": "vite",
+      "template": "react-ts",
+      "package_version": "9.4.2",
+      "language": "typescript",
+      "external_scaffold": true,
+      "approval": "Baixar create-vite 9.4.2 para o cache npm; as dependências do projeto não serão instaladas."
+    },
+    {
+      "dir": "vue",
+      "label": "Frontend Vue com Vite",
+      "entry": "src/main.ts",
+      "framework": "Vue",
+      "scaffold": "vite",
+      "template": "vue-ts",
+      "package_version": "9.4.2",
+      "language": "typescript",
+      "external_scaffold": true,
+      "approval": "Baixar create-vite 9.4.2 para o cache npm; as dependências do projeto não serão instaladas."
+    },
+    {
+      "dir": "svelte",
+      "label": "Frontend Svelte com Vite",
+      "entry": "src/main.ts",
+      "framework": "Svelte",
+      "scaffold": "vite",
+      "template": "svelte-ts",
+      "package_version": "9.4.2",
+      "language": "typescript",
+      "external_scaffold": true,
+      "approval": "Baixar create-vite 9.4.2 para o cache npm; as dependências do projeto não serão instaladas."
+    },
+    {
+      "dir": "next",
+      "label": "Aplicação Next.js com App Router",
+      "entry": "app/page.tsx",
+      "framework": "Next.js",
+      "scaffold": "next",
+      "template": "app",
+      "package_version": "16.5.3",
+      "language": "typescript",
+      "external_scaffold": true,
+      "approval": "Baixar create-next-app 16.5.3 para o cache npm; as dependências do projeto não serão instaladas."
+    },
+    {
+      "dir": "vite",
+      "label": "Site TypeScript com Vite",
+      "entry": "src/main.ts",
+      "framework": "Vite",
+      "scaffold": "vite",
+      "template": "vanilla-ts",
+      "package_version": "9.4.2",
+      "language": "typescript",
+      "external_scaffold": true,
+      "approval": "Baixar create-vite 9.4.2 para o cache npm; as dependências do projeto não serão instaladas."
+    }
+  ]
+}

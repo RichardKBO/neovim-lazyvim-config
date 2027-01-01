@@ -1,0 +1,27 @@
+{
+  "models": ["pytest", "fastapi", "flask", "django", "django-api"],
+  "packages": [
+    {"id":"sqlalchemy","name":"SQLAlchemy · ORM","group":"Banco de dados","package":"sqlalchemy"},
+    {"id":"alembic","name":"Alembic · migrações SQLAlchemy","group":"Banco de dados","package":"alembic"},
+    {"id":"psycopg","name":"Psycopg 3 · PostgreSQL","group":"Banco de dados","package":"psycopg[binary]"},
+    {"id":"asyncpg","name":"Asyncpg · PostgreSQL assíncrono","group":"Banco de dados","package":"asyncpg"},
+    {"id":"aiosqlite","name":"Aiosqlite · SQLite assíncrono","group":"Banco de dados","package":"aiosqlite"},
+    {"id":"redis","name":"Redis · cliente","group":"Banco de dados","package":"redis"},
+    {"id":"pymongo","name":"PyMongo · MongoDB","group":"Banco de dados","package":"pymongo"},
+    {"id":"pydantic-settings","name":"Pydantic Settings","group":"Configuração","package":"pydantic-settings"},
+    {"id":"dotenv","name":"Python Dotenv","group":"Configuração","package":"python-dotenv"},
+    {"id":"httpx","name":"HTTPX · cliente HTTP","group":"HTTP","package":"httpx"},
+    {"id":"jwt","name":"PyJWT","group":"Autenticação","package":"PyJWT"},
+    {"id":"multipart","name":"Formulários e uploads","group":"HTTP","package":"python-multipart","requires":"fastapi"},
+    {"id":"jinja","name":"Jinja · templates HTML","group":"Frontend","package":"jinja2"},
+    {"id":"flask-cors","name":"CORS para Flask","group":"Middleware","package":"flask-cors","requires":"flask"},
+    {"id":"flask-login","name":"Flask Login","group":"Autenticação","package":"flask-login","requires":"flask"},
+    {"id":"flask-sqlalchemy","name":"Flask SQLAlchemy","group":"Banco de dados","package":"flask-sqlalchemy","requires":"flask"},
+    {"id":"drf","name":"Django REST Framework","group":"HTTP","package":"djangorestframework","requires":"django"},
+    {"id":"django-cors","name":"CORS para Django","group":"Middleware","package":"django-cors-headers","requires":"django"},
+    {"id":"celery","name":"Celery · tarefas em fila","group":"Integração","package":"celery"},
+    {"id":"pytest","name":"Pytest","group":"Testes","package":"pytest","dev":true},
+    {"id":"pytest-asyncio","name":"Pytest Asyncio","group":"Testes","package":"pytest-asyncio","dev":true},
+    {"id":"ruff","name":"Ruff · linter e formatação","group":"Testes","package":"ruff","dev":true}
+  ]
+}

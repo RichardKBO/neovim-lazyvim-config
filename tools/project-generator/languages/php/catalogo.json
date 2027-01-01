@@ -1,0 +1,70 @@
+{
+  "id": "php",
+  "label": "PHP",
+  "models": [
+    {
+      "dir": "laravel",
+      "label": "Aplicação Laravel",
+      "entry": "routes/web.php",
+      "framework": "Laravel",
+      "scaffold": "composer",
+      "external_scaffold": true,
+      "approval": "Baixar o esqueleto do Laravel com Composer; --no-install impede baixar/instalar as dependências do projeto.",
+      "package": "laravel/laravel",
+      "version": "^13.0",
+      "bases": ["comum"]
+    },
+    {
+      "dir": "laravel-api",
+      "label": "API HTTP com Laravel",
+      "entry": "routes/api.php",
+      "framework": "Laravel",
+      "scaffold": "composer",
+      "external_scaffold": true,
+      "approval": "Baixar o esqueleto do Laravel com Composer; --no-install impede baixar/instalar as dependências do projeto.",
+      "package": "laravel/laravel",
+      "version": "^13.0",
+      "bases": ["comum"]
+    },
+    {
+      "dir": "symfony-api",
+      "label": "API Symfony",
+      "entry": "src/Controller/HomeController.php",
+      "framework": "Symfony",
+      "scaffold": "composer",
+      "external_scaffold": true,
+      "approval": "Baixar o esqueleto do Symfony com Composer; --no-install impede baixar/instalar as dependências do projeto.",
+      "package": "symfony/skeleton",
+      "version": "8.2.*",
+      "bases": ["comum"]
+    },
+    {
+      "dir": "symfony-web",
+      "label": "Aplicação Symfony com Twig",
+      "entry": "src/Controller/HomeController.php",
+      "framework": "Symfony e Twig",
+      "scaffold": "composer",
+      "external_scaffold": true,
+      "approval": "Baixar o esqueleto do Symfony com Composer; --no-install impede baixar/instalar as dependências do projeto.",
+      "package": "symfony/skeleton",
+      "version": "8.2.*",
+      "requires": ["symfony/twig-bundle"],
+      "required_version": "8.2.*",
+      "bases": ["comum"]
+    },
+    {
+      "dir": "slim",
+      "label": "API HTTP com Slim 4",
+      "entry": "public/index.php",
+      "framework": "Slim",
+      "bases": ["comum"]
+    },
+    {
+      "dir": "phpunit",
+      "label": "Projeto de testes PHPUnit",
+      "entry": "tests/CalculatorTest.php",
+      "framework": "PHPUnit",
+      "bases": ["comum"]
+    }
+  ]
+}

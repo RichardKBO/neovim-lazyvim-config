@@ -1,0 +1,54 @@
+{
+  "id": "javascript",
+  "label": "JavaScript",
+  "models": [
+    {
+      "dir": "react",
+      "label": "Frontend React com Vite",
+      "entry": "src/main.jsx",
+      "framework": "React",
+      "scaffold": "vite",
+      "template": "react",
+      "package_version": "9.4.2",
+      "language": "javascript",
+      "external_scaffold": true,
+      "approval": "Baixar create-vite 9.4.2 para o cache npm; as dependências do projeto não serão instaladas."
+    },
+    {
+      "dir": "vue",
+      "label": "Frontend Vue com Vite",
+      "entry": "src/main.js",
+      "framework": "Vue",
+      "scaffold": "vite",
+      "template": "vue",
+      "package_version": "9.4.2",
+      "language": "javascript",
+      "external_scaffold": true,
+      "approval": "Baixar create-vite 9.4.2 para o cache npm; as dependências do projeto não serão instaladas."
+    },
+    {
+      "dir": "svelte",
+      "label": "Frontend Svelte com Vite",
+      "entry": "src/main.js",
+      "framework": "Svelte",
+      "scaffold": "vite",
+      "template": "svelte",
+      "package_version": "9.4.2",
+      "language": "javascript",
+      "external_scaffold": true,
+      "approval": "Baixar create-vite 9.4.2 para o cache npm; as dependências do projeto não serão instaladas."
+    },
+    {
+      "dir": "next",
+      "label": "Aplicação Next.js com App Router",
+      "entry": "app/page.js",
+      "framework": "Next.js",
+      "scaffold": "next",
+      "template": "app",
+      "package_version": "16.5.3",
+      "language": "javascript",
+      "external_scaffold": true,
+      "approval": "Baixar create-next-app 16.5.3 para o cache npm; as dependências do projeto não serão instaladas."
+    }
+  ]
+}

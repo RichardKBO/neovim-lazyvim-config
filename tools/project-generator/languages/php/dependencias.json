@@ -1,0 +1,22 @@
+{
+  "models": ["laravel", "laravel-api", "symfony-api", "symfony-web", "slim", "phpunit"],
+  "packages": [
+    {"id":"guzzle","name":"Guzzle · cliente HTTP","group":"HTTP","package":"guzzlehttp/guzzle"},
+    {"id":"monolog","name":"Monolog · logs estruturados","group":"Observabilidade","package":"monolog/monolog"},
+    {"id":"dotenv","name":"PHP dotenv","group":"Configuração","package":"vlucas/phpdotenv"},
+    {"id":"twig","name":"Twig · templates HTML","group":"Frontend","package":"twig/twig"},
+    {"id":"jwt","name":"PHP JWT","group":"Autenticação","package":"firebase/php-jwt"},
+    {"id":"uuid","name":"Ramsey UUID","group":"Dados","package":"ramsey/uuid"},
+    {"id":"predis","name":"Predis · cliente Redis","group":"Banco de dados","package":"predis/predis"},
+    {"id":"doctrine","name":"Doctrine ORM","group":"Banco de dados","package":"doctrine/orm"},
+    {"id":"laravel-sanctum","name":"Laravel Sanctum","group":"Autenticação","package":"laravel/sanctum","requires":"laravel/framework"},
+    {"id":"laravel-socialite","name":"Laravel Socialite","group":"Autenticação","package":"laravel/socialite","requires":"laravel/framework"},
+    {"id":"laravel-telescope","name":"Laravel Telescope","group":"Observabilidade","package":"laravel/telescope","requires":"laravel/framework","dev":true},
+    {"id":"symfony-validator","name":"Symfony Validator","group":"Validação","package":"symfony/validator","requires":"symfony/framework-bundle"},
+    {"id":"symfony-serializer","name":"Symfony Serializer","group":"Dados","package":"symfony/serializer","requires":"symfony/framework-bundle"},
+    {"id":"symfony-security","name":"Symfony Security Bundle","group":"Autenticação","package":"symfony/security-bundle","requires":"symfony/framework-bundle"},
+    {"id":"symfony-doctrine","name":"Doctrine Bundle para Symfony","group":"Banco de dados","package":"doctrine/doctrine-bundle","requires":"symfony/framework-bundle"},
+    {"id":"phpunit","name":"PHPUnit","group":"Testes","package":"phpunit/phpunit","dev":true},
+    {"id":"phpstan","name":"PHPStan · análise estática","group":"Testes","package":"phpstan/phpstan","dev":true}
+  ]
+}

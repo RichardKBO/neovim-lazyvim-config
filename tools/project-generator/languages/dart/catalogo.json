@@ -1,0 +1,49 @@
+{
+  "id": "dart",
+  "label": "Dart",
+  "models": [
+    {
+      "dir": "shelf",
+      "label": "API HTTP com Shelf",
+      "entry": "bin/server.dart",
+      "framework": "Shelf",
+      "scaffold": "dart",
+      "template": "server-shelf",
+      "args": []
+    },
+    {
+      "dir": "web",
+      "label": "Site em Dart puro",
+      "entry": "web/main.dart",
+      "scaffold": "dart",
+      "template": "web"
+    },
+    {
+      "dir": "flutter-web",
+      "label": "Aplicativo Flutter Web",
+      "entry": "lib/main.dart",
+      "framework": "Flutter",
+      "scaffold": "flutter",
+      "template": "app",
+      "args": ["--platforms=web"]
+    },
+    {
+      "dir": "flutter-android",
+      "label": "Aplicativo Flutter para Android",
+      "entry": "lib/main.dart",
+      "framework": "Flutter",
+      "scaffold": "flutter",
+      "template": "app",
+      "args": ["--platforms=android"]
+    },
+    {
+      "dir": "flutter-package",
+      "label": "Biblioteca Flutter",
+      "entry": "lib/@PACOTE@.dart",
+      "framework": "Flutter",
+      "scaffold": "flutter",
+      "template": "package",
+      "args": ["--template=package"]
+    }
+  ]
+}

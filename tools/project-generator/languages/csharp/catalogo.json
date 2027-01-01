@@ -1,0 +1,63 @@
+{
+  "id": "csharp",
+  "label": "CSharp",
+  "models": [
+    {
+      "dir": "razor",
+      "label": "Site Razor Pages",
+      "entry": "Program.cs",
+      "framework": "ASP.NET Core",
+      "scaffold": "dotnet",
+      "template": "webapp",
+      "args": ["--no-https"]
+    },
+    {
+      "dir": "mvc",
+      "label": "Site ASP.NET Core MVC",
+      "entry": "Program.cs",
+      "framework": "ASP.NET Core",
+      "scaffold": "dotnet",
+      "template": "mvc",
+      "args": ["--no-https"]
+    },
+    {
+      "dir": "blazor-auto",
+      "label": "Blazor Web App · interatividade Auto",
+      "entry": "Program.cs",
+      "framework": "Blazor",
+      "scaffold": "dotnet",
+      "template": "blazor",
+      "args": ["--interactivity", "Auto", "--no-https"]
+    },
+    {
+      "dir": "blazor-wasm",
+      "label": "Blazor WebAssembly independente",
+      "entry": "Program.cs",
+      "framework": "Blazor WebAssembly",
+      "scaffold": "dotnet",
+      "template": "blazorwasm",
+      "args": ["--no-https"]
+    },
+    {
+      "dir": "razor-library",
+      "label": "Biblioteca de componentes Razor",
+      "entry": "Component1.razor",
+      "framework": "Razor",
+      "scaffold": "dotnet",
+      "template": "razorclasslib",
+      "args": []
+    },
+    {
+      "dir": "avalonia",
+      "label": "Aplicativo desktop com Avalonia",
+      "entry": "Program.cs",
+      "framework": "Avalonia",
+      "scaffold": "dotnet",
+      "template": "avalonia.app",
+      "template_package": "Avalonia.Templates::12.2.1",
+      "external_scaffold": true,
+      "approval": "Instalar Avalonia.Templates 12.2.1 para este usuário se o template ainda não estiver instalado.",
+      "args": []
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "models": ["phoenix", "phoenix-live", "plug"],
+  "packages": [
+    {"id":"ecto-sql","name":"Ecto SQL · consultas e migrações","group":"Banco de dados","package":"ecto_sql"},
+    {"id":"postgrex","name":"Postgrex · PostgreSQL","group":"Banco de dados","package":"postgrex"},
+    {"id":"ecto-sqlite","name":"Ecto SQLite3","group":"Banco de dados","package":"ecto_sqlite3"},
+    {"id":"phoenix-ecto","name":"Phoenix Ecto","group":"Banco de dados","package":"phoenix_ecto","requires":"phoenix"},
+    {"id":"redis","name":"Redix · Redis","group":"Banco de dados","package":"redix"},
+    {"id":"req","name":"Req · cliente HTTP","group":"HTTP","package":"req"},
+    {"id":"finch","name":"Finch · cliente HTTP","group":"HTTP","package":"finch"},
+    {"id":"cors","name":"CORS Plug","group":"Middleware","package":"cors_plug"},
+    {"id":"joken","name":"Joken · JWT","group":"Autenticação","package":"joken"},
+    {"id":"openapi","name":"Open API Spex","group":"Documentação","package":"open_api_spex"},
+    {"id":"oban","name":"Oban · tarefas em fila","group":"Integração","package":"oban"},
+    {"id":"swoosh","name":"Swoosh · e-mail","group":"Integração","package":"swoosh"},
+    {"id":"telemetry","name":"Telemetry Metrics","group":"Observabilidade","package":"telemetry_metrics"},
+    {"id":"mox","name":"Mox · mocks para testes","group":"Testes","package":"mox","dev":true},
+    {"id":"bypass","name":"Bypass · testes HTTP","group":"Testes","package":"bypass","dev":true}
+  ]
+}

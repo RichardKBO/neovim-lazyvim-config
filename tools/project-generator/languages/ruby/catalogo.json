@@ -1,0 +1,22 @@
+{
+  "id": "ruby",
+  "label": "Ruby",
+  "models": [
+    {
+      "dir": "rails",
+      "label": "API HTTP com Ruby on Rails",
+      "entry": "config/routes.rb",
+      "framework": "Ruby on Rails",
+      "scaffold": "rails",
+      "rails_version": "8.1.4.1"
+    },
+    {
+      "dir": "rails-web",
+      "label": "Site Rails MVC com SQLite",
+      "entry": "config/routes.rb",
+      "framework": "Ruby on Rails",
+      "scaffold": "rails",
+      "rails_version": "8.1.4.1"
+    }
+  ]
+}

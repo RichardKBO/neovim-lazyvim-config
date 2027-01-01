@@ -52,7 +52,10 @@ local function generate(directory, language, model, name, window)
     python, "-I", "-B", vim.fs.joinpath(directory, "generate.py"),
     workspace.root(), language.id, model.dir, name,
   }
-  vim.system(command, { text = true, timeout = language.id == "zig" and 120000 or 60000, env = { DOTNET_CLI_TELEMETRY_OPTOUT = "1" } },
+  if model.external_scaffold then
+    table.insert(command, "--allow-external-scaffold")
+  end
+  vim.system(command, { text = true, timeout = model.external_scaffold and 300000 or 120000, env = { DOTNET_CLI_TELEMETRY_OPTOUT = "1" } },
     vim.schedule_wrap(function(result)
       if result.code ~= 0 then
         local error = vim.trim(result.stderr or "")
@@ -69,6 +72,7 @@ local function generate(directory, language, model, name, window)
         vim.cmd.tabedit(vim.fn.fnameescape(project.entry))
         vim.cmd.tcd(vim.fn.fnameescape(project.root))
       end
+      require("config.project_generator.dependencies").select(directory, language, model, project.root)
     end)
   )
 end
@@ -78,7 +82,7 @@ local function confirm(directory, language, model, window)
     model.run()
     return
   end
-  if model.dotnet and vim.fn.executable("dotnet") ~= 1 then
+  if (model.dotnet or model.scaffold == "dotnet") and vim.fn.executable("dotnet") ~= 1 then
     notify("O SDK .NET é necessário para este modelo.", vim.log.levels.WARN)
     return
   end
@@ -98,7 +102,12 @@ local function confirm(directory, language, model, window)
       return
     end
     vim.ui.select({ "Criar o projeto", "Cancelar" }, {
-      prompt = destination .. (model.framework and (" · " .. model.framework) or ""),
+      prompt = table.concat(vim.tbl_filter(function(value)
+        return value ~= nil and value ~= ""
+      end, {
+        destination .. (model.framework and (" · " .. model.framework) or ""),
+        model.approval,
+      }), "\n"),
     }, function(selected)
       if selected == "Criar o projeto" then
         generate(directory, language, model, name, window)
@@ -110,15 +119,45 @@ end
 function M.open(language_id)
   local directory = vim.fs.joinpath(vim.fn.stdpath("config"), "tools", "project-generator")
   local ok, languages = pcall(function()
-    return vim.json.decode(table.concat(vim.fn.readfile(vim.fs.joinpath(directory, "catalogo.json")), "\n"))
+    local catalog = vim.json.decode(table.concat(vim.fn.readfile(vim.fs.joinpath(directory, "catalogo.json")), "\n"))
+    local indexed = {}
+    for _, language in ipairs(catalog) do
+      indexed[language.id] = language
+    end
+    local extension_root = vim.fs.joinpath(directory, "languages")
+    for name, kind in vim.fs.dir(extension_root) do
+      if kind == "directory" then
+        local path = vim.fs.joinpath(extension_root, name, "catalogo.json")
+        if vim.fn.filereadable(path) == 1 then
+          local extension = vim.json.decode(table.concat(vim.fn.readfile(path), "\n"))
+          local language = indexed[extension.id]
+          if language then
+            local models = {}
+            for _, model in ipairs(language.models) do
+              models[model.dir] = true
+            end
+            for _, model in ipairs(extension.models) do
+              if not models[model.dir] then
+                table.insert(language.models, model)
+                models[model.dir] = true
+              end
+            end
+          else
+            table.insert(catalog, extension)
+            indexed[extension.id] = extension
+          end
+        end
+      end
+    end
+    if not indexed.java then
+      table.insert(catalog, { id = "java", label = "Java", models = {} })
+    end
+    return catalog
   end)
   if not ok then
     notify("Não foi possível ler o catálogo local de modelos.", vim.log.levels.ERROR)
     return
   end
-  vim.list_extend(languages, {
-    { id = "java", label = "Java", models = {} },
-  })
   table.sort(languages, function(a, b) return a.label:lower() < b.label:lower() end)
   local window = vim.api.nvim_get_current_win()
   local function choose_models(language)

@@ -1,0 +1,20 @@
+{
+  "models": ["rails", "rails-web", "sinatra"],
+  "packages": [
+    {"id":"postgres","name":"pg · PostgreSQL","group":"Banco de dados","package":"pg"},
+    {"id":"sqlite","name":"SQLite3","group":"Banco de dados","package":"sqlite3"},
+    {"id":"activerecord","name":"Active Record · ORM","group":"Banco de dados","package":"activerecord"},
+    {"id":"sequel","name":"Sequel · ORM","group":"Banco de dados","package":"sequel"},
+    {"id":"redis","name":"Redis","group":"Banco de dados","package":"redis"},
+    {"id":"faraday","name":"Faraday · cliente HTTP","group":"HTTP","package":"faraday"},
+    {"id":"rack-cors","name":"Rack CORS","group":"Middleware","package":"rack-cors"},
+    {"id":"rack-attack","name":"Rack Attack · limitação de requisições","group":"Middleware","package":"rack-attack"},
+    {"id":"jwt","name":"JWT","group":"Autenticação","package":"jwt"},
+    {"id":"devise","name":"Devise para Rails","group":"Autenticação","package":"devise","requires":"rails"},
+    {"id":"pundit","name":"Pundit · autorização","group":"Autenticação","package":"pundit"},
+    {"id":"sidekiq","name":"Sidekiq · tarefas em fila","group":"Integração","package":"sidekiq"},
+    {"id":"dotenv","name":"Dotenv","group":"Configuração","package":"dotenv"},
+    {"id":"rspec","name":"RSpec","group":"Testes","package":"rspec","dev":true},
+    {"id":"rspec-rails","name":"RSpec para Rails","group":"Testes","package":"rspec-rails","dev":true,"requires":"rails"}
+  ]
+}

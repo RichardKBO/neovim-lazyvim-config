@@ -1,0 +1,20 @@
+{
+  "id": "elixir",
+  "label": "Elixir",
+  "models": [
+    {
+      "dir": "phoenix",
+      "label": "API HTTP com Phoenix",
+      "entry": "lib/@APP@_web/router.ex",
+      "framework": "Phoenix",
+      "scaffold": "phoenix"
+    },
+    {
+      "dir": "phoenix-live",
+      "label": "Site Phoenix com LiveView",
+      "entry": "lib/@APP@_web/router.ex",
+      "framework": "Phoenix LiveView",
+      "scaffold": "phoenix"
+    }
+  ]
+}

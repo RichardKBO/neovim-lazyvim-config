@@ -1,0 +1,23 @@
+{
+  "models": ["http", "gin", "echo"],
+  "packages": [
+    {"id":"pgx","name":"pgx · PostgreSQL","group":"Banco de dados","package":"github.com/jackc/pgx/v5"},
+    {"id":"sqlx","name":"SQLx para database/sql","group":"Banco de dados","package":"github.com/jmoiron/sqlx"},
+    {"id":"gorm","name":"GORM · ORM","group":"Banco de dados","package":"gorm.io/gorm"},
+    {"id":"gorm-postgres","name":"GORM · driver PostgreSQL","group":"Banco de dados","package":"gorm.io/driver/postgres"},
+    {"id":"gorm-sqlite","name":"GORM · driver SQLite","group":"Banco de dados","package":"gorm.io/driver/sqlite"},
+    {"id":"mysql","name":"Driver MySQL","group":"Banco de dados","package":"github.com/go-sql-driver/mysql"},
+    {"id":"redis","name":"Redis","group":"Banco de dados","package":"github.com/redis/go-redis/v9"},
+    {"id":"mongodb","name":"MongoDB","group":"Banco de dados","package":"go.mongodb.org/mongo-driver/v2/mongo"},
+    {"id":"chi","name":"Chi · roteador HTTP","group":"HTTP","package":"github.com/go-chi/chi/v5"},
+    {"id":"cors","name":"CORS para net/http","group":"Middleware","package":"github.com/rs/cors"},
+    {"id":"gin-cors","name":"CORS para Gin","group":"Middleware","package":"github.com/gin-contrib/cors","requires":"github.com/gin-gonic/gin"},
+    {"id":"validator","name":"Validator · validação","group":"Validação","package":"github.com/go-playground/validator/v10"},
+    {"id":"jwt","name":"JWT","group":"Autenticação","package":"github.com/golang-jwt/jwt/v5"},
+    {"id":"oauth2","name":"OAuth 2.0","group":"Autenticação","package":"golang.org/x/oauth2"},
+    {"id":"swag","name":"Swag · documentação OpenAPI","group":"Documentação","package":"github.com/swaggo/swag"},
+    {"id":"zerolog","name":"Zerolog · logs estruturados","group":"Observabilidade","package":"github.com/rs/zerolog"},
+    {"id":"godotenv","name":"Godotenv · configuração","group":"Configuração","package":"github.com/joho/godotenv"},
+    {"id":"testify","name":"Testify · testes","group":"Testes","package":"github.com/stretchr/testify/assert"}
+  ]
+}

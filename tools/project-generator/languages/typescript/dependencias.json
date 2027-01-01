@@ -1,0 +1,10 @@
+[
+  {"id":"fastify-cors","name":"CORS para Fastify","group":"Middleware","packages":["@fastify/cors"],"requires":["fastify"]},
+  {"id":"fastify-helmet","name":"Helmet para Fastify","group":"Middleware","packages":["@fastify/helmet"],"requires":["fastify"]},
+  {"id":"fastify-multipart","name":"Uploads no Fastify","group":"Middleware","packages":["@fastify/multipart"],"requires":["fastify"]},
+  {"id":"fastify-swagger","name":"OpenAPI e Swagger para Fastify","group":"Documentação","packages":["@fastify/swagger","@fastify/swagger-ui"],"requires":["fastify"]},
+  {"id":"fastify-jwt","name":"JWT para Fastify","group":"Autenticação","packages":["@fastify/jwt"],"requires":["fastify"]},
+  {"id":"types-node","name":"Tipos do Node.js","group":"Tipos","packages":["@types/node"],"dev":true},
+  {"id":"types-express","name":"Tipos do Express","group":"Tipos","packages":["@types/express"],"requires":["express"],"dev":true},
+  {"id":"postgres-types","name":"Tipos do node-postgres","group":"Tipos","packages":["@types/pg"],"server":true,"dev":true}
+]

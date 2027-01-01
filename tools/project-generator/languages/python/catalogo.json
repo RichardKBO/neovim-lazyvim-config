@@ -1,0 +1,47 @@
+{
+  "id": "python",
+  "label": "Python",
+  "models": [
+    {
+      "dir": "pytest",
+      "label": "Biblioteca com testes pytest",
+      "entry": "calculator.py",
+      "bases": ["comum"],
+      "framework": "pytest",
+      "dependencies": true
+    },
+    {
+      "dir": "fastapi",
+      "label": "API HTTP com FastAPI",
+      "entry": "main.py",
+      "framework": "FastAPI",
+      "bases": ["comum"],
+      "dependencies": true
+    },
+    {
+      "dir": "flask",
+      "label": "Aplicação web com Flask",
+      "entry": "main.py",
+      "framework": "Flask",
+      "bases": ["comum"],
+      "dependencies": true
+    },
+    {
+      "dir": "django",
+      "label": "Aplicação web com Django",
+      "entry": "manage.py",
+      "framework": "Django",
+      "scaffold": "django",
+      "dependencies": true
+    },
+    {
+      "dir": "django-api",
+      "label": "API REST com Django REST Framework",
+      "entry": "manage.py",
+      "framework": "Django REST Framework",
+      "scaffold": "django",
+      "django_rest": true,
+      "dependencies": true
+    }
+  ]
+}
