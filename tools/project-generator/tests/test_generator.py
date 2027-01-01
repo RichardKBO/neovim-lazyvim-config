@@ -39,7 +39,7 @@ class ProjectGeneratorTests(unittest.TestCase):
             for model in language["models"]:
                 if model.get("external_scaffold") or model.get("dotnet"):
                     continue
-                if model.get("scaffold") in {"dotnet", "dart", "flutter", "vite", "next", "composer", "phoenix", "rails"}:
+                if model.get("scaffold") in {"dotnet", "dart", "flutter", "vite", "next", "phoenix", "rails"}:
                     continue
                 name = f"Lab{generated}"
                 result = generate.generate(self.root, language, model, name)
@@ -81,22 +81,6 @@ class ProjectGeneratorTests(unittest.TestCase):
         package = json.loads((project / "package.json").read_text())
         self.assertEqual(package["scripts"]["dev"], "vite --host 127.0.0.1")
 
-        php = importlib.import_module("generators.php")
-        _, symfony = generate.choose("php", "symfony-web")
-        project = self.root / "symfony-parent" / "projeto"
-        project.parent.mkdir(parents=True)
-
-        def fake_composer(command, cwd, timeout=120):
-            self.assertIn("--no-install", command)
-            self.assertIn("symfony/skeleton", command)
-            project.mkdir()
-            (project / "composer.json").write_text(json.dumps({"require": {}}))
-
-        with patch.object(php, "run", side_effect=fake_composer):
-            php.scaffold(project, symfony, "SymfonyLab", ROOT)
-        composer = json.loads((project / "composer.json").read_text())
-        self.assertEqual(composer["require"]["symfony/twig-bundle"], "8.2.*")
-
     def test_flutter_scaffold_skips_dependency_installation(self):
         dart = importlib.import_module("generators.dart")
         language, model = generate.choose("dart", "flutter-web")
@@ -133,11 +117,9 @@ class ProjectGeneratorTests(unittest.TestCase):
             "csharp": "api",
             "dart": "shelf",
             "elixir": "phoenix",
-            "go": "gin",
             "java": "spring-rest",
             "javascript": "express",
             "kotlin": "ktor",
-            "php": "laravel",
             "python": "fastapi",
             "ruby": "rails",
             "rust": "axum",
@@ -164,11 +146,9 @@ class ProjectGeneratorTests(unittest.TestCase):
         targets = {
             "csharp": "api",
             "elixir": "plug",
-            "go": "gin",
             "java": "spring-rest",
             "javascript": "express",
             "kotlin": "ktor",
-            "php": "slim",
             "python": "fastapi",
             "ruby": "sinatra",
             "rust": "axum",

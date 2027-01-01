@@ -26,7 +26,6 @@ for language, expected in pairs({
   dart = { "shelf", "flutter-web" },
   elixir = { "phoenix", "phoenix-live" },
   javascript = { "react", "next" },
-  php = { "laravel", "symfony-web" },
   python = { "fastapi", "django" },
   ruby = { "rails", "rails-web" },
   typescript = { "react", "vite" },

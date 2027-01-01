@@ -1,9 +1,0 @@
-{
-    "type": "project",
-    "require": {
-        "php": "^8.6",
-        "slim/slim": "^4.0",
-        "slim/psr7": "^1.0"
-    },
-    "config": {"sort-packages": true}
-}
