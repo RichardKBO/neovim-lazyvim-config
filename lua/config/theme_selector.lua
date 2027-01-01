@@ -8,42 +8,23 @@ local arquivo_preferencia = vim.fn.stdpath("config") .. "/tema-atual.json"
 -- ========================================
 
 local temas = {
-  -- Temas nativos
   { nome = "Retrobox", tema = "retrobox" },
-
-  -- Material
-  { nome = "Material Darker", tema = "material", estilo = "darker" },
-  { nome = "Material Deep Ocean", tema = "material", estilo = "deep ocean" },
-  { nome = "Material Oceanic", tema = "material", estilo = "oceanic" },
-  { nome = "Material Palenight", tema = "material", estilo = "palenight" },
-
-  -- Tokyo Night
-  { nome = "Tokyo Night", tema = "tokyonight" },
-  { nome = "Tokyo Night Night", tema = "tokyonight-night" },
-
-  -- Outros temas escuros
-  { nome = "Dracula", tema = "dracula" },
-  { nome = "Dracula Soft", tema = "dracula-soft" },
-  { nome = "Night Owl", tema = "night-owl" },
-  { nome = "Synthwave '84", tema = "synthwave84" },
-  { nome = "Synthwave '84 Delta", tema = "synthwave84-delta" },
-  { nome = "Synthwave '84 High Contrast", tema = "synthwave84-high-contrast" },
-  { nome = "Horizon", tema = "horizon" },
-  { nome = "Prism Dark", tema = "prism" },
-  { nome = "Omni", tema = "omni" },
-  { nome = "Spaceduck", tema = "spaceduck" },
-
-  -- Solarized Osaka
-  { nome = "Takuya — Clássico", tema = "solarized-osaka" },
-  { nome = "Takuya — Escuro", tema = "solarized-osaka-vivid" },
-
-  -- Kanagawa
-  { nome = "Kanagawa Wave", tema = "kanagawa-wave" },
-  { nome = "Kanagawa Dragon", tema = "kanagawa-dragon" },
-
-  -- Gruvbox Material: paleta Original
+  { nome = "Catppuccin Mocha Vivid", tema = "catppuccin-mocha-vivid" },
+  { nome = "Dracula Vivid", tema = "dracula-vivid" },
+  { nome = "Flexoki Dark Vivid", tema = "flexoki-dark-vivid" },
+  { nome = "Gas Plasma Vivid", tema = "gas-plasma-vivid" },
+  { nome = "Solarized Osaka Vivid", tema = "solarized-osaka-vivid" },
   {
-    nome = "Gruvbox Original Hard",
+    nome = "Visual Studio 2019 Vivid (Equilibrado)",
+    tema = "visual-studio-2019-vivid",
+  },
+  {
+    nome = "Visual Studio 2019 Vivid (Quente / Gruvbox)",
+    tema = "visual-studio-2019-vivid-gruvbox",
+  },
+  { nome = "Synthwave '84 High Contrast", tema = "synthwave84-high-contrast" },
+  {
+    nome = "Gruvbox Dark Hard",
     tema = "gruvbox-material",
     contraste = "hard",
     paleta = "original",
@@ -95,6 +76,10 @@ int main() {
 -- ========================================
 
 local function encontrar_tema(nome)
+  if nome == "Gruvbox Original Hard" then
+    nome = "Gruvbox Dark Hard"
+  end
+
   for _, item in ipairs(temas) do
     if item.nome == nome then
       return item
@@ -102,6 +87,54 @@ local function encontrar_tema(nome)
   end
 
   return nil
+end
+
+local function nome_tema_atual()
+  for _, item in ipairs(temas) do
+    if item.tema == vim.g.colors_name then
+      return item.nome
+    end
+  end
+
+  return vim.g.neovim_tema_atual or temas[1].nome
+end
+
+local function aplicar_transparencia()
+  local transparencia = vim.g.neovim_transparencia == true
+
+  if transparencia then
+    for _, group in ipairs({
+      "Normal",
+      "NormalNC",
+      "NormalSB",
+      "CursorLine",
+      "CursorLineNr",
+      "LineNr",
+      "SignColumn",
+      "EndOfBuffer",
+      "WinSeparator",
+      "NeoTreeNormal",
+      "NeoTreeNormalNC",
+      "NvimTreeNormal",
+      "NvimTreeNormalNC",
+    }) do
+      local highlights = vim.api.nvim_get_hl(0, { name = group, link = false })
+      highlights.bg = "NONE"
+      vim.api.nvim_set_hl(0, group, highlights)
+    end
+  end
+
+  -- Snacks maps its picker surfaces to NormalFloat; use Normal only in transparent mode.
+  local picker_background = transparencia and "Normal" or "NormalFloat"
+  for _, group in ipairs({
+    "SnacksPicker",
+    "SnacksPickerBox",
+    "SnacksPickerInput",
+    "SnacksPickerList",
+    "SnacksPickerPreview",
+  }) do
+    vim.api.nvim_set_hl(0, group, { link = picker_background })
+  end
 end
 
 -- ========================================
@@ -113,20 +146,21 @@ local function aplicar_tema(escolha, notificar)
   local ok, erro = pcall(function()
     vim.o.background = "dark"
 
-    if escolha.tema == "material" and escolha.estilo then
-      vim.g.material_style = escolha.estilo
-      vim.cmd.colorscheme("material")
-
-      require("material.functions").change_style(escolha.estilo)
-    elseif escolha.tema == "gruvbox-material" then
-      vim.g.gruvbox_material_background = escolha.contraste or "medium"
-      vim.g.gruvbox_material_foreground = escolha.paleta or "material"
+    if escolha.tema == "gruvbox-material" then
+      vim.g.gruvbox_material_background = escolha.contraste or "hard"
+      vim.g.gruvbox_material_foreground = escolha.paleta or "original"
 
       vim.cmd.colorscheme("gruvbox-material")
     else
       vim.cmd.colorscheme(escolha.tema)
     end
+
+    aplicar_transparencia()
   end)
+
+  if ok then
+    vim.g.neovim_tema_atual = escolha.nome
+  end
 
   if not ok and notificar then
     vim.notify("Erro ao aplicar tema: " .. tostring(erro), vim.log.levels.ERROR)
@@ -137,28 +171,14 @@ end
 
 -- ========================================
 -- CAPTURAR ESTADO ANTERIOR
--- Incluindo variantes dos temas
 -- ========================================
 
 local function capturar_estado()
-  local tema_atual = vim.g.colors_name or "retrobox"
-  local variante_kanagawa = nil
-
-  if tema_atual == "kanagawa" or tema_atual == "kanagawa-wave" or tema_atual == "kanagawa-dragon" then
-    local ok, kanagawa = pcall(require, "kanagawa")
-
-    if ok then
-      variante_kanagawa = kanagawa._CURRENT_THEME
-    end
-  end
-
   return {
-    tema = tema_atual,
+    tema = nome_tema_atual(),
     fundo = vim.o.background,
-    estilo = vim.g.material_style,
     contraste = vim.g.gruvbox_material_background,
     paleta = vim.g.gruvbox_material_foreground,
-    variante_kanagawa = variante_kanagawa,
   }
 end
 
@@ -168,35 +188,13 @@ end
 -- ========================================
 
 local function restaurar_estado(estado)
-  local ok, erro = pcall(function()
+  local escolha = encontrar_tema(estado.tema) or temas[1]
+  local ok = aplicar_tema(escolha, true)
+
+  if ok then
     vim.o.background = estado.fundo
-
-    if estado.tema == "material" then
-      local estilo = estado.estilo or "darker"
-
-      vim.g.material_style = estilo
-      vim.cmd.colorscheme("material")
-
-      require("material.functions").change_style(estilo)
-    elseif estado.tema == "gruvbox-material" then
-      vim.g.gruvbox_material_background = estado.contraste or "medium"
-      vim.g.gruvbox_material_foreground = estado.paleta or "material"
-
-      vim.cmd.colorscheme("gruvbox-material")
-    elseif estado.variante_kanagawa then
-      vim.cmd.colorscheme("kanagawa-" .. estado.variante_kanagawa)
-    else
-      vim.cmd.colorscheme(estado.tema)
-    end
-
-    vim.o.background = estado.fundo
-    vim.g.material_style = estado.estilo
     vim.g.gruvbox_material_background = estado.contraste
     vim.g.gruvbox_material_foreground = estado.paleta
-  end)
-
-  if not ok then
-    vim.notify("Erro ao restaurar tema: " .. tostring(erro), vim.log.levels.ERROR)
   end
 end
 
@@ -346,10 +344,36 @@ end
 -- ========================================
 
 function M.setup()
+  if vim.g.neovim_transparencia == nil then
+    vim.g.neovim_transparencia = true
+  end
+
+  vim.api.nvim_create_autocmd("ColorScheme", {
+    group = vim.api.nvim_create_augroup("NeovimThemeTransparency", { clear = true }),
+    callback = aplicar_transparencia,
+  })
+
   vim.api.nvim_create_user_command("Temas", function()
     M.abrir()
   end, {
     desc = "Selecionar tema com preview",
+  })
+
+  vim.api.nvim_create_user_command("AlternarTransparencia", function()
+    local transparencia_anterior = vim.g.neovim_transparencia == true
+    vim.g.neovim_transparencia = not transparencia_anterior
+    local escolha = encontrar_tema(nome_tema_atual()) or temas[1]
+
+    if aplicar_tema(escolha, true) then
+      vim.notify(
+        "Transparencia do fundo " .. (vim.g.neovim_transparencia and "ativada." or "desativada."),
+        vim.log.levels.INFO
+      )
+    else
+      vim.g.neovim_transparencia = transparencia_anterior
+    end
+  end, {
+    desc = "Alternar transparencia do fundo do Neovim",
   })
 
   vim.keymap.set("n", "<leader>ut", function()

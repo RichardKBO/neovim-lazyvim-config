@@ -27,6 +27,7 @@ local linhas_base = {
   "[APARENCIA]",
   "  Espaco + u t  Seletor de temas",
   "  :Temas        Abrir seletor de temas",
+  "  :AlternarTransparencia  Alternar transparencia do fundo",
   "  :colorscheme  Escolher tema pelo nome",
   "",
   "[GERENCIAMENTO]",
